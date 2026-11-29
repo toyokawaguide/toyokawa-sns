@@ -1,0 +1,43 @@
+time=2026-11-30T07:04:50.221199+09:00
+event=workflow_dispatch
+run_id=46315308206
+label=finished
+mode_input=publish
+
+=== run.log (tail) ===
+🔑 Token を更新中...
+✅ Token 保存: sheets_token.json
+========================================================
+ 通常記事SNS自動投稿 [本番] 対象1件
+========================================================
+
+📝 SNS172 【シンプル素材でどうまいプリン】西小坂井駅近く、伊奈町に「プ… (dry=False)
+🔍 Drive: SNS投稿_写真フォルダ検索中...
+🔍 Drive: SNS172_* サブフォルダ検索中...
+✅ Drive: SNS172_2026.11.30【シンプル素材でどうまいプリン】西小坂井駅近く、伊奈町に「プリン専門店 pupu」がオープンするぞー！2027年春予定、「美食酒屋 さが野」跡地です。 (id=1fak0wk4al...)
+  📥 DL: 0.jpg (276 KB)
+  📥 DL: 1.jpg (630 KB)
+  ✅ SNS172: 0と1は同じ写真（差 0.0）
+  🎨 赤文字: プリン専門店 pupu
+🔍 Drive: SNS投稿_写真フォルダ検索中...
+🔍 Drive: SNS172_* サブフォルダ検索中...
+✅ Drive: SNS172_2026.11.30【シンプル素材でどうまいプリン】西小坂井駅近く、伊奈町に「プリン専門店 pupu」がオープンするぞー！2027年春予定、「美食酒屋 さが野」跡地です。 (id=1fak0wk4al...)
+  📷 フィード 3枚生成
+    📤 Pages へ 3枚 commit fadb540（反映待ち…）
+    ✅ Pages 配信確認 3枚
+🔍 Drive: SNS投稿_写真フォルダ検索中...
+🔍 Drive: SNS172_* サブフォルダ検索中...
+✅ Drive: SNS172_2026.11.30【シンプル素材でどうまいプリン】西小坂井駅近く、伊奈町に「プリン専門店 pupu」がオープンするぞー！2027年春予定、「美食酒屋 さが野」跡地です。 (id=1fak0wk4al...)
+カテゴリ=ニューオープン / カバー=/home/runner/work/toyokawa-article-sns/toyokawa-article-sns/scripts/_work/reel_cover.png / 動画=/home/runner/work/toyokawa-article-sns/toyokawa-article-sns/scripts/_work/reel.mp4
+  🎬 リール: /home/runner/work/toyokawa-article-sns/toyokawa-article-sns/scripts/_work/reel.mp4
+  🧵 Threads
+    → {'post_id': '18128786509895040', 'dry': False}
+  📷 IG Feed カルーセル
+    → {'post_id': '18476343400139693', 'dry': False}
+  🎬 IG Reels
+  container_id=17965115091254312 file_size=5,610,719 bytes
+  upload OK
+    → {'status': 'ok', 'post_id': '18178771414455869', 'media_type': 'REELS'}
+  ▶ YouTube ショート アップ完了（private）: https://youtube.com/shorts/qxn0A7LPJas
+    → {'status': 'ok', 'video_id': 'qxn0A7LPJas', 'url': 'https://youtube.com/shorts/qxn0A7LPJas', 'privacy': 'private'}
+  📊 状態→投稿済
