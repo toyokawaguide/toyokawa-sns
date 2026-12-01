@@ -66,6 +66,11 @@ TOWN_XLSX = DATA_DIR / "町名グループ.xlsx"
 # claude-sonnet-4-5 は 2026-11-30 に提供終了（12/1朝に404で配信停止）→ 後継の Sonnet 5.5 へ
 ANTHROPIC_MODEL = "claude-sonnet-5-5"  # コスパ最強モデル
 ANTHROPIC_MAX_TOKENS = 4096
+# 予備モデル（2026-12-01 再発防止）：主モデルが提供終了等で 404 の時だけ使い、Gmail で知らせる。
+# 主モデルと別系統の最新モデルにしておく（同時に提供終了しにくい）。
+# 思考を切れないモデルなので effort=low にし、思考分を見込んで max_tokens を大きめに取る。
+ANTHROPIC_FALLBACK_MODEL = "claude-opus-5-5"
+ANTHROPIC_FALLBACK_MAX_TOKENS = 16000
 ANTHROPIC_TEMPERATURE = 0.7  # ゆる〜い占いの多様性
 
 

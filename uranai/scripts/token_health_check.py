@@ -120,6 +120,35 @@ def check_google_token(label: str, token_b64_env: str, local_token_path: str,
         return (f"Google({label})", "invalid", f"認証失敗→{label}のSheets読込/投稿が止まります: {str(e)[:160]}")
 
 
+def check_claude_models() -> list[tuple[str, str, str | None]]:
+    """占い記事生成の AI モデルがまだ使えるか（2026-12-01 追加）。
+    背景：claude-sonnet-4-5 が 2026-11-30 に提供終了→12/1朝の占いが 404 で全停止。
+    Models API（課金なし）で主モデル・予備モデルを引き、無ければ警告する。
+      主モデルが無い → invalid（予備で配信は続くが、早く config.py を更新）
+      予備モデルが無い → warn（主モデルが落ちた時の保険が効かない）"""
+    key = os.getenv("ANTHROPIC_API_KEY")
+    if not key:
+        return [("Claude(占い)", "skip", "ANTHROPIC_API_KEY 無し→点検対象外")]
+    try:
+        import anthropic
+        import config
+    except ImportError as e:
+        return [("Claude(占い)", "error", f"点検の準備に失敗: {e}")]
+    client = anthropic.Anthropic(api_key=key)
+    results = []
+    for label, model, bad in (("主モデル", config.ANTHROPIC_MODEL, "invalid"),
+                              ("予備モデル", config.ANTHROPIC_FALLBACK_MODEL, "warn")):
+        name = f"Claude {label}({model})"
+        try:
+            client.models.retrieve(model)
+            results.append((name, "ok", None))
+        except anthropic.NotFoundError:
+            results.append((name, bad, "提供終了/存在しない → uranai/scripts/config.py を後継モデルに更新を"))
+        except Exception as e:
+            results.append((name, "error", str(e)[:160]))
+    return results
+
+
 def send_gmail(subject: str, body: str) -> bool:
     user = os.getenv("GMAIL_USER")
     pwd = os.getenv("GMAIL_APP_PASSWORD")
@@ -148,6 +177,7 @@ def main():
             "記事SNS", "SNS_GOOGLE_TOKEN_B64",
             r"C:\Users\Yoshida\Desktop\toyokawa-article-sns\scripts\_assets\sheets_token.json",
             "1Z4flDlXdypPaXrbFW3tRjxk0XX4c-hVJxKkVODYOZRA"),
+        *check_claude_models(),
     ]
     for name, status, msg in results:
         print(f"{name}: {status}  {msg or ''}")
@@ -159,8 +189,8 @@ def main():
 
     hard = any(r[1] in ("invalid", "missing") for r in problems)
     lines = [
-        "SNSトークンの健康診断で問題が見つかりました。",
-        "（放置すると占い・記事SNSの Instagram / Threads 投稿が止まります）",
+        "SNSトークン・AIモデルの健康診断で問題が見つかりました。",
+        "（放置すると占い・記事SNSの投稿や、占い記事の生成が止まります）",
         "",
     ]
     for name, status, msg in problems:
@@ -172,9 +202,10 @@ def main():
     lines.append("  Threads: claude/トークン管理/Threadsトークン_再取得手順（保存版）.md")
     lines.append("  META   : Meta for Developers でトークン再発行 → GitHub Secrets 更新")
     lines.append("  更新先 : toyokawa-sns ＋ toyokawa-article-sns の Secrets 両方")
+    lines.append("  Claude : uranai/scripts/config.py の ANTHROPIC_MODEL / ANTHROPIC_FALLBACK_MODEL を後継モデルへ")
     body = "\n".join(lines)
     warn = "❌至急" if hard else "⚠️要注意"
-    sent = send_gmail(f"[豊川ガイド]{warn} SNSトークン健康診断", body)
+    sent = send_gmail(f"[豊川ガイド]{warn} SNSトークン・AIモデル健康診断", body)
     if sent:
         print("Gmail通知 送信完了")
     else:
@@ -185,7 +216,7 @@ def main():
     # そうすれば GitHub 純正の「Run failed」メールも自動で飛び、Gmail送信が失敗しても
     # 気づける二重の通知網になる。warn（14日前予告）は緑のまま（急ぎではないため）。
     if hard:
-        print("::error::SNSトークンが無効/未設定です。至急、再発行と Secret 更新を。")
+        print("::error::SNSトークン無効/未設定、または占いのAIモデルが使えません。上の一覧を確認してください。")
         sys.exit(1)
 
 

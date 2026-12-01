@@ -2,6 +2,7 @@ name: SNSトークン健康診断（毎日・再発防止）
 
 # 2026-06-16 新設。Threadsトークンが6/14に無監視のまま期限切れ→数日Threads投稿停止した件の再発防止。
 # 毎日 META と Threads の両トークンを点検し、問題がある時だけ Gmail で警告（健全なら無音）。
+# 2026-12-01 追加：占い記事生成の AI モデル（主・予備）がまだ使えるかも点検（Models API・課金なし）。
 
 on:
   schedule:
@@ -25,7 +26,7 @@ jobs:
         with:
           python-version: '3.11'
       - name: ライブラリインストール
-        run: pip install requests google-api-python-client google-auth google-auth-oauthlib
+        run: pip install requests google-api-python-client google-auth google-auth-oauthlib anthropic==1.0.0
       - name: トークン健康診断
         env:
           META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
@@ -37,4 +38,5 @@ jobs:
           # SNS_GOOGLE_TOKEN_B64 は toyokawa-sns 未登録なら空文字→自動skip（記事SNS分は社長がSecret追加で有効化）。
           LIGHT_GOOGLE_TOKEN_B64: ${{ secrets.LIGHT_GOOGLE_TOKEN_B64 }}
           SNS_GOOGLE_TOKEN_B64: ${{ secrets.SNS_GOOGLE_TOKEN_B64 }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: python token_health_check.py
