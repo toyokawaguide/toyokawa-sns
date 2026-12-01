@@ -63,7 +63,8 @@ TOWN_XLSX = DATA_DIR / "町名グループ.xlsx"
 # Claude API（02仕様書）
 # ============================================================
 
-ANTHROPIC_MODEL = "claude-sonnet-4-5"  # コスパ最強モデル
+# claude-sonnet-4-5 は 2026-11-30 に提供終了（12/1朝に404で配信停止）→ 後継の Sonnet 5.5 へ
+ANTHROPIC_MODEL = "claude-sonnet-5-5"  # コスパ最強モデル
 ANTHROPIC_MAX_TOKENS = 4096
 ANTHROPIC_TEMPERATURE = 0.7  # ゆる〜い占いの多様性
 

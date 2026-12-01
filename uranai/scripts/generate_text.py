@@ -153,7 +153,7 @@ def _budget_guard() -> None:
 
 
 def call_claude_api(system_prompt: str, user_prompt: str) -> str:
-    """Claude API（Sonnet 4.5）を呼び出して本文を返す。料金発生注意。"""
+    """Claude API（Sonnet 5.5）を呼び出して本文を返す。料金発生注意。"""
     api_key = os.getenv("ANTHROPIC_API_KEY")
     if not api_key:
         raise RuntimeError("ANTHROPIC_API_KEY が未設定")
@@ -163,13 +163,21 @@ def call_claude_api(system_prompt: str, user_prompt: str) -> str:
     # anthropic 1.0.0 では Messages.create() から temperature 引数が
     # 削除されたため、SDK更新で毎朝の配信が全停止した（2026-08-22）。
     # 占い本文はプロンプト側で出力形式を固定しているので、SDK既定値で生成する。
+    # Sonnet 5.5 は既定で思考ありになり、思考トークンが max_tokens を食う＋課金が増えるため、
+    # Sonnet 4.5 時代と同じ「思考なし」で動かす（disabled は 400 になるので between_tools を使う）。
     response = client.messages.create(
         model=config.ANTHROPIC_MODEL,
         max_tokens=config.ANTHROPIC_MAX_TOKENS,
         system=system_prompt,
         messages=[{"role": "user", "content": user_prompt}],
+        thinking={"type": "between_tools"},
     )
-    return response.content[0].text
+    if response.stop_reason == "refusal":
+        raise RuntimeError(f"Claude API が生成を拒否しました（stop_details={getattr(response, 'stop_details', None)}）")
+    if response.stop_reason == "max_tokens":
+        raise RuntimeError("Claude API の出力が max_tokens で途中終了しました")
+    # 先頭が思考ブロックの場合があるので、text ブロックだけをつなげて返す
+    return "".join(b.text for b in response.content if b.type == "text")
 
 
 # ============================================================
