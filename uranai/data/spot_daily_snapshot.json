@@ -1,12 +1,8 @@
 {
-  "captured_at": "2026-12-01T14:38:49.011417+09:00",
-  "captured_date": "2026-12-01",
+  "captured_at": "2026-12-02T22:00:56.883412+09:00",
+  "captured_date": "2026-12-02",
   "lookahead_days": 30,
   "spots": {
-    "2026-12-01": {
-      "name": "酒菜なごみ",
-      "is_chain": false
-    },
     "2026-12-02": {
       "name": "BICOLANA PHILIPPINE STORE",
       "is_chain": false
