@@ -1,0 +1,49 @@
+time=2026-12-05T07:05:30.640037+09:00
+event=workflow_dispatch
+run_id=47434057766
+label=finished
+mode_input=publish
+
+=== run.log (tail) ===
+🔑 Token を更新中...
+✅ Token 保存: sheets_token.json
+========================================================
+ 通常記事SNS自動投稿 [本番] 対象1件
+========================================================
+
+📝 SNS177 【ちょっと気になる】野口町、姫街道沿い、「タイキ跡地」と「ラ… (dry=False)
+🔍 Drive: SNS投稿_写真フォルダ検索中...
+🔍 Drive: SNS177_* サブフォルダ検索中...
+✅ Drive: SNS177_2026.12.05【ちょっと気になる】野口町、姫街道沿い、「タイキ跡地」と「ラーメン喰」の間に何か出来る？平屋の建物を建築中。個人住宅だったらすみません。 (id=1Fetbgb93i...)
+  📥 DL: 0.jpg (633 KB)
+  📥 DL: 1.jpg (743 KB)
+  📥 DL: 2.jpg (858 KB)
+  📥 DL: 3.jpg (658 KB)
+  📥 DL: 4.jpg (663 KB)
+  📥 DL: 5.jpg (700 KB)
+  📥 DL: 6.jpg (666 KB)
+  📥 DL: 7.jpg (732 KB)
+  ✅ SNS177: 0と1は同じ写真（差 0.0）
+  🎨 赤文字: ちょっと気になる
+🔍 Drive: SNS投稿_写真フォルダ検索中...
+🔍 Drive: SNS177_* サブフォルダ検索中...
+✅ Drive: SNS177_2026.12.05【ちょっと気になる】野口町、姫街道沿い、「タイキ跡地」と「ラーメン喰」の間に何か出来る？平屋の建物を建築中。個人住宅だったらすみません。 (id=1Fetbgb93i...)
+  📷 フィード 9枚生成
+    📤 Pages へ 9枚 commit 8e4b67c（反映待ち…）
+    ✅ Pages 配信確認 9枚
+🔍 Drive: SNS投稿_写真フォルダ検索中...
+🔍 Drive: SNS177_* サブフォルダ検索中...
+✅ Drive: SNS177_2026.12.05【ちょっと気になる】野口町、姫街道沿い、「タイキ跡地」と「ラーメン喰」の間に何か出来る？平屋の建物を建築中。個人住宅だったらすみません。 (id=1Fetbgb93i...)
+カテゴリ=豊川市の話題 / カバー=/home/runner/work/toyokawa-article-sns/toyokawa-article-sns/scripts/_work/reel_cover.png / 動画=/home/runner/work/toyokawa-article-sns/toyokawa-article-sns/scripts/_work/reel.mp4
+  🎬 リール: /home/runner/work/toyokawa-article-sns/toyokawa-article-sns/scripts/_work/reel.mp4
+  🧵 Threads
+    → {'post_id': '17992236873094288', 'dry': False}
+  📷 IG Feed カルーセル
+    → {'post_id': '18066412232638645', 'dry': False}
+  🎬 IG Reels
+  container_id=17965898484254312 file_size=5,610,713 bytes
+  upload OK
+    → {'status': 'ok', 'post_id': '18119762447117309', 'media_type': 'REELS'}
+  ▶ YouTube ショート アップ完了（private）: https://youtube.com/shorts/YdJ54Std-J4
+    → {'status': 'ok', 'video_id': 'YdJ54Std-J4', 'url': 'https://youtube.com/shorts/YdJ54Std-J4', 'privacy': 'private'}
+  📊 状態→投稿済
