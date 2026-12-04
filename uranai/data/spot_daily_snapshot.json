@@ -1,12 +1,8 @@
 {
-  "captured_at": "2026-12-04T02:08:06.899024+09:00",
-  "captured_date": "2026-12-04",
+  "captured_at": "2026-12-05T07:25:39.138283+09:00",
+  "captured_date": "2026-12-05",
   "lookahead_days": 30,
   "spots": {
-    "2026-12-04": {
-      "name": "MIRAINO(ミライノ)",
-      "is_chain": false
-    },
     "2026-12-05": {
       "name": "コインランドリーボーテ",
       "is_chain": true
