@@ -1,34 +1,30 @@
 {
-  "captured_at": "2026-12-05T07:25:39.138283+09:00",
-  "captured_date": "2026-12-05",
+  "captured_at": "2026-12-06T07:14:32.137774+09:00",
+  "captured_date": "2026-12-06",
   "lookahead_days": 30,
   "spots": {
-    "2026-12-05": {
-      "name": "コインランドリーボーテ",
-      "is_chain": true
-    },
     "2026-12-06": {
       "name": "居酒屋よんきゅう",
       "is_chain": false
     },
     "2026-12-07": {
-      "name": null,
+      "name": "寶舎",
       "is_chain": false
     },
     "2026-12-08": {
-      "name": null,
+      "name": "お食事処 清美屋",
       "is_chain": false
     },
     "2026-12-09": {
-      "name": null,
+      "name": "インド・ネパール料理 RaRa豊川店",
       "is_chain": false
     },
     "2026-12-10": {
-      "name": null,
-      "is_chain": false
+      "name": "Seria（セリア）",
+      "is_chain": true
     },
     "2026-12-11": {
-      "name": null,
+      "name": "さんさんフルーツ",
       "is_chain": false
     },
     "2026-12-12": {
@@ -36,7 +32,7 @@
       "is_chain": false
     },
     "2026-12-13": {
-      "name": null,
+      "name": "炭焼うなぎ 一重",
       "is_chain": false
     },
     "2026-12-14": {
