@@ -1,12 +1,8 @@
 {
-  "captured_at": "2026-12-06T07:14:32.137774+09:00",
-  "captured_date": "2026-12-06",
+  "captured_at": "2026-12-07T07:19:14.328269+09:00",
+  "captured_date": "2026-12-07",
   "lookahead_days": 30,
   "spots": {
-    "2026-12-06": {
-      "name": "居酒屋よんきゅう",
-      "is_chain": false
-    },
     "2026-12-07": {
       "name": "寶舎",
       "is_chain": false
