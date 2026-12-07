@@ -49,9 +49,38 @@ INFO_MAIL_PASS = _os.environ.get("INFO_MAIL_PASSWORD")
 INFO_SMTP_HOST, INFO_SMTP_PORT = "sv8876.xserver.jp", 465
 
 
+# ★2026-12-08 XSERVER は海外IP（GitHub Actions）からの送信を拒否する（554 Client host rejected・PR022が2日止まった）。
+#   GitHub 上では、Apps Script の送信口（GmailApp・from info@・宛先はPRキューの人だけ）経由で送る。
+#   URL/合言葉は GitHub Secrets の PR_MAIL_RELAY_URL / PR_MAIL_RELAY_SECRET。ローカルPCは今まで通り XSERVER 直送。
+PR_MAIL_RELAY_URL = _os.environ.get("PR_MAIL_RELAY_URL")
+PR_MAIL_RELAY_SECRET = _os.environ.get("PR_MAIL_RELAY_SECRET")
+
+
+def _relay_send(msg) -> None:
+    """Apps Script の送信口で送る。控え（Bcc社長）は送信口側で必ず付く。失敗は例外にする（黙って成功扱いにしない）"""
+    import base64, json, requests
+    body = msg.get_body(preferencelist=("plain",)).get_content()
+    atts = [{"name": p.get_filename() or "image.png", "mime": p.get_content_type(),
+             "b64": base64.b64encode(p.get_payload(decode=True)).decode("ascii")}
+            for p in msg.iter_attachments()]
+    payload = {"secret": PR_MAIL_RELAY_SECRET, "to": msg["To"], "subject": str(msg["Subject"]),
+               "body": body, "attachments": atts}
+    r = requests.post(PR_MAIL_RELAY_URL, data=json.dumps(payload),
+                      headers={"Content-Type": "application/json"}, timeout=120)
+    try:
+        j = r.json()
+    except ValueError:
+        raise RuntimeError(f"送信口の返事が読めません（HTTP {r.status_code}・先頭: {r.text[:120]!r}）")
+    if not j.get("ok"):
+        raise RuntimeError(f"送信口が送りませんでした: {j.get('error')}")
+
+
 def _smtp_send(msg) -> None:
     """申込者あてメールの送信口。From はここで決める（呼び出し側で From を入れない）"""
     del msg["From"]
+    if _os.environ.get("GITHUB_ACTIONS") and PR_MAIL_RELAY_URL and PR_MAIL_RELAY_SECRET:
+        _relay_send(msg)
+        return
     if INFO_MAIL_PASS:
         msg["From"] = PUBLIC_FROM
         with smtplib.SMTP_SSL(INFO_SMTP_HOST, INFO_SMTP_PORT) as s:
@@ -309,7 +338,20 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry", action="store_true", help="送信せず内容だけ表示")
     ap.add_argument("--id", help="このIDだけ処理")
+    ap.add_argument("--relay-test", action="store_true", help="送信口の試し送り（社長あてに1通だけ・申込者には送らない）")
     args = ap.parse_args()
+
+    if args.relay_test:          # ★2026-12-08 GitHub から送信口が使えるかの確認用
+        if not (PR_MAIL_RELAY_URL and PR_MAIL_RELAY_SECRET and GMAIL_USER):
+            log("🛑 PR_MAIL_RELAY_URL / PR_MAIL_RELAY_SECRET / GMAIL_USER のどれかが未設定"); sys.exit(1)
+        m = EmailMessage()
+        m["To"] = GMAIL_USER
+        m["Subject"] = "【豊川ガイド】送信口の試し送り（さくっとPR）"
+        m.set_content("GitHub Actions から Apps Script の送信口経由で送った試しのメールです。"
+                      "差出人が info@toyokawaguide.com なら成功です。")
+        _relay_send(m)
+        log("✅ 送信口の試し送り OK（社長あて）")
+        return
 
     rows = read_all_rows(SHEET, spreadsheet_id=PR_SPREADSHEET_ID)
     targets = []

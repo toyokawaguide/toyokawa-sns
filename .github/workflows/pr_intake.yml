@@ -15,6 +15,10 @@ on:
         description: 'メールを送らず内容だけ確認する'
         type: boolean
         default: false
+      relay_test:
+        description: '送信口の試し送り（社長あてに1通だけ・申込は処理しない）'
+        type: boolean
+        default: false
 
 concurrency:                  # 前の回が動いていたら重ねない（二重送信の防止）
   group: pr-intake
@@ -73,6 +77,9 @@ jobs:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           INFO_MAIL_PASSWORD: ${{ secrets.INFO_MAIL_PASSWORD }}   # 申込者あては info@toyokawaguide.com から（未登録なら従来どおりGmail）
+          # ★2026-12-08 XSERVERが海外IPからの送信を拒否 → GitHub上では Apps Script の送信口（GmailApp・from info@）経由で送る
+          PR_MAIL_RELAY_URL: ${{ secrets.PR_MAIL_RELAY_URL }}
+          PR_MAIL_RELAY_SECRET: ${{ secrets.PR_MAIL_RELAY_SECRET }}
           PYTHONIOENCODING: utf-8
         run: |
           ARGS=""
@@ -81,6 +88,9 @@ jobs:
           fi
           if [ "${{ github.event.inputs.dry }}" = "true" ]; then
             ARGS="$ARGS --dry"
+          fi
+          if [ "${{ github.event.inputs.relay_test }}" = "true" ]; then
+            ARGS="--relay-test"
           fi
           echo "実行: python pr_intake.py $ARGS"
           python pr_intake.py $ARGS
