@@ -1,0 +1,45 @@
+time=2026-12-08T07:04:57.167353+09:00
+event=workflow_dispatch
+run_id=47929280059
+label=finished
+mode_input=publish
+
+=== run.log (tail) ===
+🔑 Token を更新中...
+✅ Token 保存: sheets_token.json
+========================================================
+ 通常記事SNS自動投稿 [本番] 対象1件
+========================================================
+
+📝 SNS180 【愛知県道372号大塚国府線】国府駅から御津あおば高校まで一… (dry=False)
+🔍 Drive: SNS投稿_写真フォルダ検索中...
+🔍 Drive: SNS180_* サブフォルダ検索中...
+✅ Drive: SNS180_2026.12.08【愛知県道372号大塚国府線】国府駅から御津あおば高校まで一直線につながる？新しいトンネルが出来るとかテンションぶち上がるねー！！ (id=1Z5BrzjN7j...)
+  📥 DL: 0.jpg (340 KB)
+  📥 DL: 1.jpg (727 KB)
+  📥 DL: 2.jpg (956 KB)
+  📥 DL: 3.jpg (1181 KB)
+  ✅ SNS180: 0と1は同じ写真（差 0.0）
+  🎨 赤文字: 愛知県道372号大塚国府線
+🔍 Drive: SNS投稿_写真フォルダ検索中...
+🔍 Drive: SNS180_* サブフォルダ検索中...
+✅ Drive: SNS180_2026.12.08【愛知県道372号大塚国府線】国府駅から御津あおば高校まで一直線につながる？新しいトンネルが出来るとかテンションぶち上がるねー！！ (id=1Z5BrzjN7j...)
+  📷 フィード 5枚生成
+    📤 Pages へ 5枚 commit 6aec805（反映待ち…）
+    ✅ Pages 配信確認 5枚
+🔍 Drive: SNS投稿_写真フォルダ検索中...
+🔍 Drive: SNS180_* サブフォルダ検索中...
+✅ Drive: SNS180_2026.12.08【愛知県道372号大塚国府線】国府駅から御津あおば高校まで一直線につながる？新しいトンネルが出来るとかテンションぶち上がるねー！！ (id=1Z5BrzjN7j...)
+カテゴリ=豊川市の話題 / カバー=/home/runner/work/toyokawa-article-sns/toyokawa-article-sns/scripts/_work/reel_cover.png / 動画=/home/runner/work/toyokawa-article-sns/toyokawa-article-sns/scripts/_work/reel.mp4
+  🎬 リール: /home/runner/work/toyokawa-article-sns/toyokawa-article-sns/scripts/_work/reel.mp4
+  🧵 Threads
+    → {'post_id': '17919332370557660', 'dry': False}
+  📷 IG Feed カルーセル
+    → {'post_id': '18140646773506063', 'dry': False}
+  🎬 IG Reels
+  container_id=17966234583254312 file_size=5,610,718 bytes
+  upload OK
+    → {'status': 'ok', 'post_id': '18162990148515192', 'media_type': 'REELS'}
+  ▶ YouTube ショート アップ完了（private）: https://youtube.com/shorts/glgrGC-0h-c
+    → {'status': 'ok', 'video_id': 'glgrGC-0h-c', 'url': 'https://youtube.com/shorts/glgrGC-0h-c', 'privacy': 'private'}
+  📊 状態→投稿済
