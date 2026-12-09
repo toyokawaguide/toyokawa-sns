@@ -1,12 +1,8 @@
 {
-  "captured_at": "2026-12-08T13:10:50.963241+09:00",
-  "captured_date": "2026-12-08",
+  "captured_at": "2026-12-09T10:14:07.924404+09:00",
+  "captured_date": "2026-12-09",
   "lookahead_days": 30,
   "spots": {
-    "2026-12-08": {
-      "name": "お食事処 清美屋",
-      "is_chain": false
-    },
     "2026-12-09": {
       "name": "インド・ネパール料理 RaRa豊川店",
       "is_chain": false
