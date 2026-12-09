@@ -1,0 +1,46 @@
+time=2026-12-10T07:17:05.858678+09:00
+event=workflow_dispatch
+run_id=48415482339
+label=finished
+mode_input=publish
+
+=== run.log (tail) ===
+🔑 Token を更新中...
+✅ Token 保存: sheets_token.json
+========================================================
+ 通常記事SNS自動投稿 [本番] 対象1件
+========================================================
+
+📝 SNS182 【ありがとうございました】小坂井町にあったキャロルな酒場「な… (dry=False)
+🔍 Drive: SNS投稿_写真フォルダ検索中...
+🔍 Drive: SNS182_* サブフォルダ検索中...
+✅ Drive: SNS182_2026.12.10【ありがとうございました】小坂井町にあったキャロルな酒場「なんじゃ小屋」が閉店してしまった…！！伊奈町の「かつら」から、46年間。 (id=1uWuC2tuIE...)
+  📥 DL: 0.jpg (176 KB)
+  📥 DL: 1.jpg (450 KB)
+  📥 DL: 2.jpg (641 KB)
+  📥 DL: 3.jpg (610 KB)
+  📥 DL: 4.jpg (585 KB)
+  ✅ SNS182: 0と1は同じ写真（差 0.0）
+  🎨 赤文字: なんじゃ小屋
+🔍 Drive: SNS投稿_写真フォルダ検索中...
+🔍 Drive: SNS182_* サブフォルダ検索中...
+✅ Drive: SNS182_2026.12.10【ありがとうございました】小坂井町にあったキャロルな酒場「なんじゃ小屋」が閉店してしまった…！！伊奈町の「かつら」から、46年間。 (id=1uWuC2tuIE...)
+  📷 フィード 6枚生成
+    📤 Pages へ 6枚 commit 3cf45e2（反映待ち…）
+    ✅ Pages 配信確認 6枚
+🔍 Drive: SNS投稿_写真フォルダ検索中...
+🔍 Drive: SNS182_* サブフォルダ検索中...
+✅ Drive: SNS182_2026.12.10【ありがとうございました】小坂井町にあったキャロルな酒場「なんじゃ小屋」が閉店してしまった…！！伊奈町の「かつら」から、46年間。 (id=1uWuC2tuIE...)
+カテゴリ=閉店情報 / カバー=/home/runner/work/toyokawa-article-sns/toyokawa-article-sns/scripts/_work/reel_cover.png / 動画=/home/runner/work/toyokawa-article-sns/toyokawa-article-sns/scripts/_work/reel.mp4
+  🎬 リール: /home/runner/work/toyokawa-article-sns/toyokawa-article-sns/scripts/_work/reel.mp4
+  🧵 Threads
+    → {'post_id': '18174993178490490', 'dry': False}
+  📷 IG Feed カルーセル
+    → {'post_id': '18243436171317616', 'dry': False}
+  🎬 IG Reels
+  container_id=17966469423254312 file_size=5,610,723 bytes
+  upload OK
+    → {'status': 'ok', 'post_id': '18085760303347733', 'media_type': 'REELS'}
+  ▶ YouTube ショート アップ完了（private）: https://youtube.com/shorts/JwizOPF946g
+    → {'status': 'ok', 'video_id': 'JwizOPF946g', 'url': 'https://youtube.com/shorts/JwizOPF946g', 'privacy': 'private'}
+  📊 状態→投稿済
