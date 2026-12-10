@@ -1,12 +1,8 @@
 {
-  "captured_at": "2026-12-09T10:14:07.924404+09:00",
-  "captured_date": "2026-12-09",
+  "captured_at": "2026-12-10T14:36:26.486782+09:00",
+  "captured_date": "2026-12-10",
   "lookahead_days": 30,
   "spots": {
-    "2026-12-09": {
-      "name": "インド・ネパール料理 RaRa豊川店",
-      "is_chain": false
-    },
     "2026-12-10": {
       "name": "Seria（セリア）",
       "is_chain": true
