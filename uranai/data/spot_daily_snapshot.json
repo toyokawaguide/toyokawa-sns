@@ -1,12 +1,8 @@
 {
-  "captured_at": "2026-12-10T14:36:26.486782+09:00",
-  "captured_date": "2026-12-10",
+  "captured_at": "2026-12-11T16:32:03.935331+09:00",
+  "captured_date": "2026-12-11",
   "lookahead_days": 30,
   "spots": {
-    "2026-12-10": {
-      "name": "Seria（セリア）",
-      "is_chain": true
-    },
     "2026-12-11": {
       "name": "さんさんフルーツ",
       "is_chain": false
