@@ -1,0 +1,5 @@
+time=2026-12-13T07:01:19.816809+09:00
+event=workflow_dispatch
+run_id=49031702402
+label=started
+mode_input=publish
