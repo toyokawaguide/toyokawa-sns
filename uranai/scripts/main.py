@@ -780,13 +780,13 @@ def run_pipeline(target_date: date, dry: bool = False, publish: bool = False,
         # 2026-11-15 日曜：1枚目＝本日（日曜）のスポット、2枚目＝今週のまとめ（日曜入り）。失敗したら今までどおり1枚
         if weekday_key == "sun" and spot.name:
             try:
-                from uranai_sunday import generate_sunday_spot_card, generate_sunday_instagram
+                from uranai_sunday import generate_sunday_spot_card, generate_sunday_recruit_card
                 from generate_image import _finalize_ig_image
                 sw = (article.get("data") or {}).get("spots_week", {}) or {}
                 week = [{"day": j, "name": sw.get(k, "-")} for j, k in zip("月火水木金土", ["mon", "tue", "wed", "thu", "fri", "sat"])]
                 week.append({"day": "日", "name": (f"お近くの{spot.name}" if getattr(spot, "is_chain", False) else spot.name)})
                 sun2 = OUTPUT_DIR / f"{target_date}_{weekday_key}_ig2.png"
-                generate_sunday_instagram(target_date, {}, week, str(sun2)); _finalize_ig_image(sun2, target_date)
+                generate_sunday_recruit_card(target_date, str(sun2)); _finalize_ig_image(sun2, target_date)  # 2026-12-13 2枚目＝募集の告知中心
                 sun1 = OUTPUT_DIR / f"{target_date}_{weekday_key}_ig_spot.png"
                 generate_sunday_spot_card(target_date, {"name": (f"お近くの{spot.name}" if getattr(spot, "is_chain", False) else spot.name),
                                                         "memo": getattr(spot, "memo", "")}, str(sun1), week=week)

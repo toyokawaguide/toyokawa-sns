@@ -527,3 +527,60 @@ def generate_sunday_spot_card(target_date, spot, output_path, week=None):
         d.text(((W - (bb[2] - bb[0])) // 2, cy + 64), m2, font=ff, fill=WHITE)
     img.save(output_path)
     return output_path
+
+
+def generate_sunday_recruit_card(target_date, output_path):
+    """日曜版IG 2枚目（1080×1080・あとで _finalize_ig_image で 1080×1350 に）：ラッキースポット募集の告知中心。2026-12-13 社長指定"""
+    W, H = 1080, 1080
+    img = Image.new("RGB", (W, H), BEIGE)
+    d = ImageDraw.Draw(img)
+    date_str = date_to_str(target_date)
+    HEADER_H = 160
+    d.rectangle([0, 0, W, HEADER_H], fill=BLUE)
+    date_font = f(FBd, 52)
+    date_bbox = date_font.getbbox(date_str)
+    d.text((50, (HEADER_H - (date_bbox[3] - date_bbox[1])) // 2 - date_bbox[1]), date_str, font=date_font, fill=WHITE)
+    logo_orig = Image.open(_LOGO_PATH)
+    th = 110; tw = int(logo_orig.size[0] * th / logo_orig.size[1])
+    logo = logo_orig.resize((tw, th)); img.paste(logo, (W - tw - 35, (HEADER_H - th) // 2), logo)
+
+    def center(txt, font, y, fill):
+        bb = d.textbbox((0, 0), txt, font=font)
+        d.text(((W - (bb[2] - bb[0])) // 2, y), txt, font=font, fill=fill)
+
+    title_y = 195
+    draw_star(d, 130, title_y + 38, 28, GOLD); draw_star(d, W - 130, title_y + 38, 28, GOLD)
+    title = "ラッキースポット募集中！"
+    ts = 58; tf = f(FB, ts)
+    while d.textlength(title, font=tf) > W - 2 * 175 and ts > 36:
+        ts -= 2; tf = f(FB, ts)
+    center(title, tf, title_y + (58 - ts) // 2, BLUE)
+    line_y = title_y + 95
+    d.rectangle([(W - 200) // 2, line_y, (W + 200) // 2, line_y + 5], fill=GOLD)
+
+    # 青い大枠：キャッチコピー
+    by = line_y + 40
+    bh = 300
+    d.rounded_rectangle([50, by, W - 50, by + bh], radius=24, fill=BLUE)
+    cf = f(FB, 50)
+    center("自分がそう思ったら", cf, by + 42, WHITE)
+    center("もうラッキースポットで", cf, by + 112, WHITE)
+    center("いいんじゃない？", cf, by + 182, GOLD)
+    sg = "— by 豊川ガイド"; sgf = f(FM, 26)
+    d.text((W - 110 - d.textlength(sg, font=sgf), by + bh - 46), sg, font=sgf, fill=GOLD)
+
+    # 白枠：こんな声お待ちしてます
+    wy = by + bh + 28
+    wh = 250
+    d.rounded_rectangle([50, wy, W - 50, wy + wh], radius=20, fill=WHITE, outline=GOLD, width=4)
+    ef = f(FBd, 30)
+    center("「うちのお店、もしかしたらラッキースポットかも…」", ef, wy + 30, TEXT_DARK)
+    center("「この場所、何となくラッキースポットな気がする…」", ef, wy + 84, TEXT_DARK)
+    center("自薦・他薦どっちもOK！", f(FB, 40), wy + 150, BLUE)
+
+    # 下：連絡方法
+    cy = wy + wh + 26
+    d.rounded_rectangle([110, cy, W - 110, cy + 84], radius=18, fill=GOLD)
+    center("DMでこっそり教えてね♪", f(FB, 36), cy + 18, BLUE)
+    img.save(output_path)
+    return output_path
