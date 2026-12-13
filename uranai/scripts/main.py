@@ -789,7 +789,7 @@ def run_pipeline(target_date: date, dry: bool = False, publish: bool = False,
                 generate_sunday_instagram(target_date, {}, week, str(sun2)); _finalize_ig_image(sun2, target_date)
                 sun1 = OUTPUT_DIR / f"{target_date}_{weekday_key}_ig_spot.png"
                 generate_sunday_spot_card(target_date, {"name": (f"お近くの{spot.name}" if getattr(spot, "is_chain", False) else spot.name),
-                                                        "memo": getattr(spot, "memo", "")}, str(sun1))
+                                                        "memo": getattr(spot, "memo", "")}, str(sun1), week=week)
                 _finalize_ig_image(sun1, target_date)
                 ig_img, ig2_img = sun1, sun2
                 print(f"  日曜IG: 1枚目={sun1.name}（本日のスポット） 2枚目={sun2.name}（まとめ・日曜入り）")

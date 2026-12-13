@@ -417,7 +417,7 @@ if __name__ == "__main__":
 
 
 
-def generate_sunday_spot_card(target_date, spot, output_path):
+def generate_sunday_spot_card(target_date, spot, output_path, week=None):
     """日曜版IG 1枚目（1080×1080・あとで _finalize_ig_image で 1080×1350 に）：本日（日曜）のラッキースポット＋ひとこと。2026-11-15"""
     W, H = 1080, 1080
     img = Image.new("RGB", (W, H), BEIGE)
@@ -434,7 +434,7 @@ def generate_sunday_spot_card(target_date, spot, output_path):
 
     title_y = 195
     draw_star(d, 130, title_y + 38, 28, GOLD); draw_star(d, W - 130, title_y + 38, 28, GOLD)
-    title = "豊川ガイド的　 日曜のおでかけ"  # 2026-12-13 社長指摘：日曜は占いではないので
+    title = "1週間のラッキースポットまとめ"  # 2026-12-13 社長指定：日曜は占いではなく1週間のまとめ＋日曜のスポットをどんと
     ts = 54; tf = f(FB, ts); tb = d.textbbox((0, 0), title, font=tf)
     while (tb[2] - tb[0]) > W - 2 * 175 and ts > 36:  # 両端の★に重ならない幅まで縮める
         ts -= 2; tf = f(FB, ts); tb = d.textbbox((0, 0), title, font=tf)
@@ -486,6 +486,33 @@ def generate_sunday_spot_card(target_date, spot, output_path):
         for i, ln in enumerate(memo_lines):
             lb = d.textbbox((0, 0), ln, font=mf)
             d.text(((W - (lb[2] - lb[0])) // 2, my + i * lh), ln, font=mf, fill=TEXT_DARK)
+
+    # 2026-12-13 社長指定：1枚目＝「1週間のまとめ」＋日曜をどんと。月〜土を下に小さく並べる
+    if week:
+        wk = [w for w in week if w.get("day") != "日"][:6]
+        ly = box_y + box_h + 30
+        lh_row = 62
+        lbox_h = 66 + lh_row * 3 + 10
+        d.rounded_rectangle([50, ly, W - 50, ly + lbox_h], radius=20, fill=WHITE, outline=BLUE, width=3)
+        d.text((80, ly + 18), "◆ 月〜土のラッキースポット", font=f(FBd, 28), fill=BLUE)
+        d.rectangle([80, ly + 56, 200, ly + 60], fill=GOLD)
+        cw = (W - 100 - 60) // 2
+        for i, sp in enumerate(wk):
+            col, row = i // 3, i % 3
+            sx = 80 + col * (cw + 20); sy = ly + 76 + row * lh_row
+            d.rounded_rectangle([sx, sy, sx + 44, sy + 44], radius=8, fill=BLUE)
+            df = f(FB, 26); db = d.textbbox((0, 0), sp["day"], font=df)
+            d.text((sx + 22 - (db[2] - db[0]) // 2, sy + 22 - (db[3] + db[1]) // 2), sp["day"], font=df, fill=WHITE)
+            nm = sp.get("name") or "-"; ns2 = 30; nf2 = f(FB, ns2)
+            while d.textlength(nm, font=nf2) > cw - 64 and ns2 > 18:
+                ns2 -= 2; nf2 = f(FB, ns2)
+            nb2 = d.textbbox((0, 0), nm, font=nf2)
+            d.text((sx + 58, sy + 22 - (nb2[3] + nb2[1]) // 2), nm, font=nf2, fill=TEXT_DARK)
+        ny = ly + lbox_h + 22
+        ff = f(FM, 26); ln = "※お休みのときは、また別の日に行ってみてね！"; bb = d.textbbox((0, 0), ln, font=ff)
+        d.text(((W - (bb[2] - bb[0])) // 2, ny), ln, font=ff, fill=TEXT_DARK)
+        img.save(output_path)
+        return output_path
 
     ny = box_y + box_h + 26
     for i, ln in enumerate(["※ラッキースポットがお休みのときは", "また別の日に行ってみてね！"]):
