@@ -1,85 +1,129 @@
 {
-  "captured_at": "2026-12-12T16:33:14.349818+09:00",
-  "captured_date": "2026-12-12",
+  "captured_at": "2026-12-13T14:53:59.777716+09:00",
+  "captured_date": "2026-12-13",
   "lookahead_days": 30,
   "spots": {
-    "2026-12-12": {
-      "name": "MEXIPON INARI",
-      "is_chain": false
-    },
     "2026-12-13": {
       "name": "炭焼うなぎ 一重",
       "is_chain": false
     },
     "2026-12-14": {
-      "name": null,
+      "name": "iL-CHIANTI 豊川店",
       "is_chain": false
     },
     "2026-12-15": {
-      "name": null,
+      "name": "ラーメン宝塔",
       "is_chain": false
     },
     "2026-12-16": {
-      "name": null,
+      "name": "らーめん屋 Hi-BRi",
       "is_chain": false
     },
     "2026-12-17": {
-      "name": null,
+      "name": "手打ちらーめん ぎょうざ 三味",
       "is_chain": false
     },
     "2026-12-18": {
-      "name": null,
+      "name": "Pandig",
       "is_chain": false
     },
     "2026-12-19": {
-      "name": null,
+      "name": "めんくい亭",
       "is_chain": false
     },
     "2026-12-20": {
-      "name": null,
+      "name": "音楽喫茶 古艶間",
       "is_chain": false
     },
     "2026-12-21": {
-      "name": null,
+      "name": "おにぎり屋つくし",
       "is_chain": false
     },
     "2026-12-22": {
-      "name": null,
+      "name": "雅訪問鍼灸院",
       "is_chain": false
     },
     "2026-12-23": {
-      "name": null,
+      "name": "大吉クレープ",
       "is_chain": false
     },
     "2026-12-24": {
-      "name": null,
+      "name": "Hair&Beauty ELIXIR ～ina～",
       "is_chain": false
     },
     "2026-12-25": {
-      "name": null,
+      "name": "飲める服屋 E.F.T",
       "is_chain": false
     },
     "2026-12-26": {
-      "name": null,
+      "name": "鬼たこ",
       "is_chain": false
     },
     "2026-12-27": {
-      "name": null,
+      "name": "阿吽麦酒",
       "is_chain": false
     },
     "2026-12-28": {
-      "name": null,
-      "is_chain": false
+      "name": "おたからや",
+      "is_chain": true
     },
     "2026-12-29": {
-      "name": null,
+      "name": "ディッパーダン イオンモール豊川店",
       "is_chain": false
     },
     "2026-12-30": {
-      "name": null,
+      "name": "nido cafe",
       "is_chain": false
     },
     "2026-12-31": {
+      "name": "ゴンチャ イオンモール豊川店",
+      "is_chain": false
+    },
+    "2027-01-01": {
+      "name": null,
+      "is_chain": false
+    },
+    "2027-01-02": {
+      "name": null,
+      "is_chain": false
+    },
+    "2027-01-03": {
+      "name": null,
+      "is_chain": false
+    },
+    "2027-01-04": {
+      "name": null,
+      "is_chain": false
+    },
+    "2027-01-05": {
+      "name": null,
+      "is_chain": false
+    },
+    "2027-01-06": {
+      "name": null,
+      "is_chain": false
+    },
+    "2027-01-07": {
+      "name": null,
+      "is_chain": false
+    },
+    "2027-01-08": {
+      "name": null,
+      "is_chain": false
+    },
+    "2027-01-09": {
+      "name": null,
+      "is_chain": false
+    },
+    "2027-01-10": {
+      "name": null,
+      "is_chain": false
+    },
+    "2027-01-11": {
+      "name": null,
+      "is_chain": false
+    },
+    "2027-01-12": {
       "name": null,
       "is_chain": false
     }
