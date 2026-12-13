@@ -308,8 +308,8 @@ def generate_image(*, target_date: date, weekday_key: str, format: str,
             try:
                 from datetime import timedelta
                 from select_lucky_spot import select_lucky_spot as _select_spot
-                day_labels = ["月", "火", "水", "木", "金", "土"]
-                for i in range(6, 0, -1):
+                day_labels = ["月", "火", "水", "木", "金", "土", "日"]
+                for i in range(6, -1, -1):  # 2026-12-13 日曜（当日）も入れて7件
                     past_d = target_date - timedelta(days=i)
                     p_spot = _select_spot(past_d)
                     past_week_spots.append({

@@ -325,15 +325,16 @@ def generate_sunday_wp(target_date, summary, lucky_spots_week, output_path):
     d.text((rx + 18, sp_y + 12), "◆ 今週のラッキースポットおさらい", font=f(FBd, 18), fill=BLUE)
     d.rectangle([rx + 18, sp_y + 40, rx + 90, sp_y + 43], fill=GOLD)
     
-    # 6個を2列x3行
+    # 2列。6個なら3段、7個（日曜入り・2026-12-13〜）なら4段＝左 月〜木／右 金〜日
+    sp_rows = max(3, (len(lucky_spots_week) + 1) // 2)
     sp_grid_x = rx + 18
     sp_grid_y = sp_y + 56
     sp_cell_w = (rw - 36 - 10) // 2
-    sp_cell_h = (sp_h - 70) // 3
+    sp_cell_h = (sp_h - 70) // sp_rows
     
     for i, sp in enumerate(lucky_spots_week):
-        col = i // 3
-        row = i % 3
+        col = i // sp_rows
+        row = i % sp_rows
         sx = sp_grid_x + col * (sp_cell_w + 10)
         sy = sp_grid_y + row * sp_cell_h
         # 曜日ピル
@@ -433,9 +434,11 @@ def generate_sunday_spot_card(target_date, spot, output_path):
 
     title_y = 195
     draw_star(d, 130, title_y + 38, 28, GOLD); draw_star(d, W - 130, title_y + 38, 28, GOLD)
-    title = "豊川ガイド的　 今日の占い"
-    tf = f(FB, 54); tb = d.textbbox((0, 0), title, font=tf)
-    d.text(((W - (tb[2] - tb[0])) // 2, title_y), title, font=tf, fill=BLUE)
+    title = "豊川ガイド的　 日曜のおでかけ"  # 2026-12-13 社長指摘：日曜は占いではないので
+    ts = 54; tf = f(FB, ts); tb = d.textbbox((0, 0), title, font=tf)
+    while (tb[2] - tb[0]) > W - 2 * 175 and ts > 36:  # 両端の★に重ならない幅まで縮める
+        ts -= 2; tf = f(FB, ts); tb = d.textbbox((0, 0), title, font=tf)
+    d.text(((W - (tb[2] - tb[0])) // 2, title_y + (54 - ts) // 2), title, font=tf, fill=BLUE)
     line_y = title_y + 95
     d.rectangle([(W - 200) // 2, line_y, (W + 200) // 2, line_y + 5], fill=GOLD)
 
