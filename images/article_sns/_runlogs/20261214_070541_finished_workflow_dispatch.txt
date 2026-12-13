@@ -1,0 +1,52 @@
+time=2026-12-14T07:05:41.684333+09:00
+event=workflow_dispatch
+run_id=49169616373
+label=finished
+mode_input=publish
+
+=== run.log (tail) ===
+🔑 Token を更新中...
+✅ Token 保存: sheets_token.json
+========================================================
+ 通常記事SNS自動投稿 [本番] 対象1件
+========================================================
+
+📝 SNS186 【再整備中】JR飯田線の「三河一宮駅」にロータリーが出来るみ… (dry=False)
+🔍 Drive: SNS投稿_写真フォルダ検索中...
+🔍 Drive: SNS186_* サブフォルダ検索中...
+✅ Drive: SNS186_2026.12.14【再整備中】JR飯田線の「三河一宮駅」にロータリーが出来るみたい！1日平均の乗降客数は豊川市内の全19駅中、第10位の駅！ポテンシャルはある？ (id=1Vm7YBIrnX...)
+  📥 DL: 0.jpg (432 KB)
+  📥 DL: 1.jpg (915 KB)
+  📥 DL: 2.jpg (906 KB)
+  📥 DL: 3.jpg (451 KB)
+  📥 DL: 4.jpg (913 KB)
+  📥 DL: 5.jpg (711 KB)
+  📥 DL: 6.jpg (623 KB)
+  📥 DL: 7.jpg (809 KB)
+  📥 DL: 8.jpg (605 KB)
+  📥 DL: 9.jpg (735 KB)
+  ✅ SNS186: 0と1は同じ写真（差 0.0）
+  🎨 赤文字: 三河一宮駅
+🔍 Drive: SNS投稿_写真フォルダ検索中...
+🔍 Drive: SNS186_* サブフォルダ検索中...
+✅ Drive: SNS186_2026.12.14【再整備中】JR飯田線の「三河一宮駅」にロータリーが出来るみたい！1日平均の乗降客数は豊川市内の全19駅中、第10位の駅！ポテンシャルはある？ (id=1Vm7YBIrnX...)
+⚠ 写真10枚→IGカルーセル上限のため先頭9枚に制限（割愛1枚）
+  📷 フィード 10枚生成
+    📤 Pages へ 10枚 commit b86d8af（反映待ち…）
+    ✅ Pages 配信確認 10枚
+🔍 Drive: SNS投稿_写真フォルダ検索中...
+🔍 Drive: SNS186_* サブフォルダ検索中...
+✅ Drive: SNS186_2026.12.14【再整備中】JR飯田線の「三河一宮駅」にロータリーが出来るみたい！1日平均の乗降客数は豊川市内の全19駅中、第10位の駅！ポテンシャルはある？ (id=1Vm7YBIrnX...)
+カテゴリ=豊川市の話題 / カバー=/home/runner/work/toyokawa-article-sns/toyokawa-article-sns/scripts/_work/reel_cover.png / 動画=/home/runner/work/toyokawa-article-sns/toyokawa-article-sns/scripts/_work/reel.mp4
+  🎬 リール: /home/runner/work/toyokawa-article-sns/toyokawa-article-sns/scripts/_work/reel.mp4
+  🧵 Threads
+    → {'post_id': '17923674468463106', 'dry': False}
+  📷 IG Feed カルーセル
+    → {'post_id': '18141780814728420', 'dry': False}
+  🎬 IG Reels
+  container_id=17967029094254312 file_size=5,610,715 bytes
+  upload OK
+    → {'status': 'ok', 'post_id': '18212587585329061', 'media_type': 'REELS'}
+  ▶ YouTube ショート アップ完了（private）: https://youtube.com/shorts/O3oAOWO63bE
+    → {'status': 'ok', 'video_id': 'O3oAOWO63bE', 'url': 'https://youtube.com/shorts/O3oAOWO63bE', 'privacy': 'private'}
+  📊 状態→投稿済
