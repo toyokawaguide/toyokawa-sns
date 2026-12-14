@@ -1,0 +1,45 @@
+time=2026-12-15T07:05:17.454272+09:00
+event=workflow_dispatch
+run_id=49403586298
+label=finished
+mode_input=publish
+
+=== run.log (tail) ===
+🔑 Token を更新中...
+✅ Token 保存: sheets_token.json
+========================================================
+ 通常記事SNS自動投稿 [本番] 対象1件
+========================================================
+
+📝 SNS187 【冬もやっちゃいます！】2026年12月20日(日)、プリオ… (dry=False)
+🔍 Drive: SNS投稿_写真フォルダ検索中...
+🔍 Drive: SNS187_* サブフォルダ検索中...
+✅ Drive: SNS187_2026.12.15【冬もやっちゃいます！】2026年12月20日(日)、プリオで「クリスマスプレゼント大抽選会」やるぞ！景品総数148点！プリオテナント会に感謝。 (id=1B2S32fRbW...)
+  📥 DL: 0.jpg (293 KB)
+  📥 DL: 1.jpg (670 KB)
+  📥 DL: 2.jpg (714 KB)
+  📥 DL: 3.jpg (605 KB)
+  ✅ SNS187: 0と1は同じ写真（差 0.0）
+  🎨 赤文字: クリスマスプレゼント大抽選会
+🔍 Drive: SNS投稿_写真フォルダ検索中...
+🔍 Drive: SNS187_* サブフォルダ検索中...
+✅ Drive: SNS187_2026.12.15【冬もやっちゃいます！】2026年12月20日(日)、プリオで「クリスマスプレゼント大抽選会」やるぞ！景品総数148点！プリオテナント会に感謝。 (id=1B2S32fRbW...)
+  📷 フィード 5枚生成
+    📤 Pages へ 5枚 commit cea4bab（反映待ち…）
+    ✅ Pages 配信確認 5枚
+🔍 Drive: SNS投稿_写真フォルダ検索中...
+🔍 Drive: SNS187_* サブフォルダ検索中...
+✅ Drive: SNS187_2026.12.15【冬もやっちゃいます！】2026年12月20日(日)、プリオで「クリスマスプレゼント大抽選会」やるぞ！景品総数148点！プリオテナント会に感謝。 (id=1B2S32fRbW...)
+カテゴリ=プリオ / カバー=/home/runner/work/toyokawa-article-sns/toyokawa-article-sns/scripts/_work/reel_cover.png / 動画=/home/runner/work/toyokawa-article-sns/toyokawa-article-sns/scripts/_work/reel.mp4
+  🎬 リール: /home/runner/work/toyokawa-article-sns/toyokawa-article-sns/scripts/_work/reel.mp4
+  🧵 Threads
+    → {'post_id': '18480066424138156', 'dry': False}
+  📷 IG Feed カルーセル
+    → {'post_id': '18128346476293890', 'dry': False}
+  🎬 IG Reels
+  container_id=17967155652254312 file_size=5,610,715 bytes
+  upload OK
+    → {'status': 'ok', 'post_id': '17916862701664894', 'media_type': 'REELS'}
+  ▶ YouTube ショート アップ完了（private）: https://youtube.com/shorts/pbtFbwyOQvI
+    → {'status': 'ok', 'video_id': 'pbtFbwyOQvI', 'url': 'https://youtube.com/shorts/pbtFbwyOQvI', 'privacy': 'private'}
+  📊 状態→投稿済
