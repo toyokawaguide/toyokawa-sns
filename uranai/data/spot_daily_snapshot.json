@@ -1,12 +1,8 @@
 {
-  "captured_at": "2026-12-16T16:20:35.910444+09:00",
-  "captured_date": "2026-12-16",
+  "captured_at": "2026-12-17T07:34:05.563835+09:00",
+  "captured_date": "2026-12-17",
   "lookahead_days": 30,
   "spots": {
-    "2026-12-16": {
-      "name": "らーめん屋 Hi-BRi",
-      "is_chain": false
-    },
     "2026-12-17": {
       "name": "手打ちらーめん ぎょうざ 三味",
       "is_chain": false
@@ -124,6 +120,10 @@
       "is_chain": false
     },
     "2027-01-15": {
+      "name": null,
+      "is_chain": false
+    },
+    "2027-01-16": {
       "name": null,
       "is_chain": false
     }
