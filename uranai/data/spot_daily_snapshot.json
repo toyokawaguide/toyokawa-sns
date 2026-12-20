@@ -1,12 +1,8 @@
 {
-  "captured_at": "2026-12-20T04:03:07.658702+09:00",
-  "captured_date": "2026-12-20",
+  "captured_at": "2026-12-21T04:12:16.685106+09:00",
+  "captured_date": "2026-12-21",
   "lookahead_days": 30,
   "spots": {
-    "2026-12-20": {
-      "name": "音楽喫茶 古艶間",
-      "is_chain": false
-    },
     "2026-12-21": {
       "name": "おにぎり屋つくし",
       "is_chain": false
@@ -124,6 +120,10 @@
       "is_chain": false
     },
     "2027-01-19": {
+      "name": null,
+      "is_chain": false
+    },
+    "2027-01-20": {
       "name": null,
       "is_chain": false
     }
