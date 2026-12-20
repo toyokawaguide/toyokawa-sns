@@ -1,0 +1,47 @@
+time=2026-12-21T07:15:57.278134+09:00
+event=workflow_dispatch
+run_id=50685664806
+label=finished
+mode_input=publish
+
+=== run.log (tail) ===
+🔑 Token を更新中...
+✅ Token 保存: sheets_token.json
+========================================================
+ 通常記事SNS自動投稿 [本番] 対象1件
+========================================================
+
+📝 SNS193 【ほんのり桜】知ってる？音羽川の四季桜が慎ましく花を咲かせて… (dry=False)
+🔍 Drive: SNS投稿_写真フォルダ検索中...
+🔍 Drive: SNS193_* サブフォルダ検索中...
+✅ Drive: SNS193_2026.12.21【ほんのり桜】知ってる？音羽川の四季桜が慎ましく花を咲かせています！音羽支所の裏側あたり。「静かな美しさ」に気づける感性を持ちたい、けふこの頃。 (id=1P_761vZ6f...)
+  📥 DL: 0.jpg (279 KB)
+  📥 DL: 1.jpg (644 KB)
+  📥 DL: 2.jpg (1131 KB)
+  📥 DL: 3.jpg (927 KB)
+  ✅ SNS193: 0と1は同じ写真（差 0.0）
+  🎨 赤文字: ほんのり桜
+🔍 Drive: SNS投稿_写真フォルダ検索中...
+🔍 Drive: SNS193_* サブフォルダ検索中...
+✅ Drive: SNS193_2026.12.21【ほんのり桜】知ってる？音羽川の四季桜が慎ましく花を咲かせています！音羽支所の裏側あたり。「静かな美しさ」に気づける感性を持ちたい、けふこの頃。 (id=1P_761vZ6f...)
+  📷 フィード 5枚生成
+    📤 Pages へ 5枚 commit 1bf3bfd（反映待ち…）
+    ✅ Pages 配信確認 5枚
+🔍 Drive: SNS投稿_写真フォルダ検索中...
+🔍 Drive: SNS193_* サブフォルダ検索中...
+✅ Drive: SNS193_2026.12.21【ほんのり桜】知ってる？音羽川の四季桜が慎ましく花を咲かせています！音羽支所の裏側あたり。「静かな美しさ」に気づける感性を持ちたい、けふこの頃。 (id=1P_761vZ6f...)
+カテゴリ=豊川市の話題 / カバー=/home/runner/work/toyokawa-article-sns/toyokawa-article-sns/scripts/_work/reel_cover.png / 動画=/home/runner/work/toyokawa-article-sns/toyokawa-article-sns/scripts/_work/reel.mp4
+  🎬 リール: /home/runner/work/toyokawa-article-sns/toyokawa-article-sns/scripts/_work/reel.mp4
+  🧵 Threads
+    → {'post_id': '17949174243089553', 'dry': False}
+  📷 IG Feed カルーセル
+    → {'post_id': '18137288119703370', 'dry': False}
+  🎬 IG Reels
+  container_id=17967897426254312 file_size=5,610,712 bytes
+  container_id=17967897495254312 file_size=5,610,712 bytes
+  container_id=17967897564254312 file_size=5,610,712 bytes
+  upload OK
+    → {'status': 'ok', 'post_id': '17996714484093284', 'media_type': 'REELS'}
+  ▶ YouTube ショート アップ完了（private）: https://youtube.com/shorts/TZh-ymy7ry4
+    → {'status': 'ok', 'video_id': 'TZh-ymy7ry4', 'url': 'https://youtube.com/shorts/TZh-ymy7ry4', 'privacy': 'private'}
+  📊 状態→投稿済
