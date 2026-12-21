@@ -152,12 +152,17 @@ def gha_today_summary():
 
 
 # ── 本体 ──
+# 2026-12-12: 5:30/6:15/7:00 の3回起動。2回目以降で全部OKなら「✅正常」メールは重複させない
+already_ran_today = LOG.exists()
 log("=== 占い 朝の見張り番 開始 ===", url)
 wp_ok, th_ok, ig_ok, st = status_line()
 gha = gha_today_summary()
 log(st, "|", gha)
 
 if wp_ok and th_ok and ig_ok:
+    if already_ran_today:
+        log("全部OK（今日2回目以降の起動・メール省略）")
+        sys.exit(0)
     gmail(f"✅占い正常 {today.month}/{today.day}", f"今朝の占いはWP・Threads・Instagramとも確認できました。\n{url}\n{gha}")
     sys.exit(0)
 
