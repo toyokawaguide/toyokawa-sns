@@ -1,0 +1,38 @@
+time=2026-12-24T07:01:38.368836+09:00
+event=workflow_dispatch
+run_id=51448233326
+label=finished
+mode_input=publish
+
+=== run.log (tail) ===
+Traceback (most recent call last):
+  File "/home/runner/work/toyokawa-article-sns/toyokawa-article-sns/scripts/post_sns.py", line 336, in main
+    process_one(svc, r, dry=dry, ig_only=(st==IG_ONLY_STATUS),
+  File "/home/runner/work/toyokawa-article-sns/toyokawa-article-sns/scripts/post_sns.py", line 206, in process_one
+    slide_paths,_,_=make_feed.build_feed(ID, svc)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/toyokawa-article-sns/toyokawa-article-sns/scripts/make_feed.py", line 131, in build_feed
+    nums=photos.ordered_paths(ID, title=title, pub_date=(row[1] if len(row)>1 else None))   # ローカル(G:\) or Drive(GHA) から番号順に
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/toyokawa-article-sns/toyokawa-article-sns/scripts/photos.py", line 54, in ordered_paths
+    d = get_numbered_photos(ID, cache_dir, title, pub_date)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/toyokawa-article-sns/toyokawa-article-sns/scripts/photos.py", line 48, in get_numbered_photos
+    raise RuntimeError(f"写真が {ID} に1枚も見つかりません（ローカル/Drive両方）")
+RuntimeError: 写真が SNS196 に1枚も見つかりません（ローカル/Drive両方）
+🔑 Token を更新中...
+✅ Token 保存: sheets_token.json
+========================================================
+ 通常記事SNS自動投稿 [本番] 対象1件
+========================================================
+
+📝 SNS196 【チュロス激推し】大崎町にある「ひだまりかふぇ」のメニューは… (dry=False)
+🔍 Drive: SNS投稿_写真フォルダ検索中...
+🔍 Drive: SNS196_* サブフォルダ検索中...
+⚠ Drive: SNS196 用フォルダが見つかりません（写真なしで続行）
+  ⚠ 0番/1番の確認に失敗（投稿は続行）: 写真が SNS196 に1枚も見つかりません（ローカル/Drive両方）
+  🎨 赤文字: ひだまりかふぇ
+🔍 Drive: SNS投稿_写真フォルダ検索中...
+🔍 Drive: SNS196_* サブフォルダ検索中...
+⚠ Drive: SNS196 用フォルダが見つかりません（写真なしで続行）
+❌ SNS196 処理中に例外: 写真が SNS196 に1枚も見つかりません（ローカル/Drive両方）
