@@ -3,7 +3,7 @@ window.FLYER_DATA = {
  "label": "2026年11月号",
  "month": 11,
  "range": "11/1〜11/30",
- "built": "2026-12-04",
+ "built": "2026-12-25",
  "items": [
   {
    "id": 37605,
@@ -290,6 +290,17 @@ window.FLYER_DATA = {
    "kind": "TENANT",
    "url": "https://toyokawa-rentallife.com/2026/11/22/tenant-araiyaatochi/",
    "img": "https://toyokawa-rentallife.com/wp-content/uploads/2026/11/tenant-araiyaatochi-1-768x432.jpg"
+  },
+  {
+   "id": 38726,
+   "date": "2026-12-15",
+   "md": "12/15",
+   "kick": "新築賃貸物件の在庫／2026年11月末時点",
+   "head": "姫街道沿いに建築中、RC造の新築「ｍ２」が募集開始！2027年の繁忙期はどうなる？",
+   "shop": "2026年11月末時点・新築賃貸物件の在庫",
+   "kind": "CHINTAI",
+   "url": "https://toyokawa-rentallife.com/2026/12/15/2026-11-shinchikuzaiko/",
+   "img": "https://toyokawa-rentallife.com/wp-content/uploads/2026/12/2026_11_shinchikuzaiko-eyecatch-768x432.png"
   },
   {
    "id": 37697,
