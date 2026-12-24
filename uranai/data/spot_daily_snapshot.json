@@ -1,12 +1,8 @@
 {
-  "captured_at": "2026-12-24T05:31:24.764603+09:00",
-  "captured_date": "2026-12-24",
+  "captured_at": "2026-12-25T05:31:42.277780+09:00",
+  "captured_date": "2026-12-25",
   "lookahead_days": 30,
   "spots": {
-    "2026-12-24": {
-      "name": "Hair&Beauty ELIXIR ～ina～",
-      "is_chain": false
-    },
     "2026-12-25": {
       "name": "飲める服屋 E.F.T",
       "is_chain": false
@@ -36,95 +32,99 @@
       "is_chain": false
     },
     "2027-01-01": {
-      "name": null,
+      "name": "豊川稲荷",
       "is_chain": false
     },
     "2027-01-02": {
-      "name": null,
+      "name": "砥鹿神社",
       "is_chain": false
     },
     "2027-01-03": {
-      "name": null,
+      "name": "五社稲荷",
       "is_chain": false
     },
     "2027-01-04": {
-      "name": null,
+      "name": "稲荷公園",
       "is_chain": false
     },
     "2027-01-05": {
-      "name": null,
+      "name": "すたみな太郎 豊川店",
       "is_chain": false
     },
     "2027-01-06": {
-      "name": null,
+      "name": "フィットハウス 豊川店",
       "is_chain": false
     },
     "2027-01-07": {
-      "name": null,
+      "name": "ZOSHI COFFEE ROASTERS",
       "is_chain": false
     },
     "2027-01-08": {
-      "name": null,
+      "name": "スイーツショップやなぎ",
       "is_chain": false
     },
     "2027-01-09": {
-      "name": null,
+      "name": "PEOPLES COFFEE PARK",
       "is_chain": false
     },
     "2027-01-10": {
-      "name": null,
+      "name": "豊川公園",
       "is_chain": false
     },
     "2027-01-11": {
-      "name": null,
+      "name": "松屋・松のや 豊川八幡店",
       "is_chain": false
     },
     "2027-01-12": {
-      "name": null,
+      "name": "御食事 一休",
       "is_chain": false
     },
     "2027-01-13": {
-      "name": null,
+      "name": "香月堂アウトレット",
       "is_chain": false
     },
     "2027-01-14": {
-      "name": null,
+      "name": "フレンチレストラン Atmos",
       "is_chain": false
     },
     "2027-01-15": {
-      "name": null,
+      "name": "ecolocle",
       "is_chain": false
     },
     "2027-01-16": {
-      "name": null,
+      "name": "cafeひまわり",
       "is_chain": false
     },
     "2027-01-17": {
-      "name": null,
+      "name": "スズヤ",
       "is_chain": false
     },
     "2027-01-18": {
-      "name": null,
+      "name": "インド・ネパール料理 DOSTI",
       "is_chain": false
     },
     "2027-01-19": {
-      "name": null,
+      "name": "cafe gradual",
       "is_chain": false
     },
     "2027-01-20": {
-      "name": null,
+      "name": "tua hair garden 豊川店",
       "is_chain": false
     },
     "2027-01-21": {
-      "name": null,
+      "name": "久遠チョコレート＆ドゥミセック豊川店",
       "is_chain": false
     },
     "2027-01-22": {
-      "name": null,
+      "name": "ひだまりかふぇ",
       "is_chain": false
     },
     "2027-01-23": {
-      "name": null,
+      "name": "ラーメン横綱",
+      "is_chain": false
+    },
+    "2027-01-24": {
+      "name": "ラーメン山岡家",
       "is_chain": false
     }
   }
