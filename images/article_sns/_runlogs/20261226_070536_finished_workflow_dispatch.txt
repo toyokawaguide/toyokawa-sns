@@ -1,0 +1,47 @@
+time=2026-12-26T07:05:36.152909+09:00
+event=workflow_dispatch
+run_id=51854292915
+label=finished
+mode_input=publish
+
+=== run.log (tail) ===
+🔑 Token を更新中...
+✅ Token 保存: sheets_token.json
+========================================================
+ 通常記事SNS自動投稿 [本番] 対象1件
+========================================================
+
+📝 SNS197 【2027年2月21日(日)まで】白鳥町にあるオシャレカフェ… (dry=False)
+🔍 Drive: SNS投稿_写真フォルダ検索中...
+🔍 Drive: SNS197_* サブフォルダ検索中...
+✅ Drive: SNS197_2026.12.26【2027年2月21日(日)まで】白鳥町にあるオシャレカフェ「PEOPLES COFFEE PARK」が閉店してしまうとのこと。 (id=1N3F_U30hl...)
+  📥 DL: 0.jpg (418 KB)
+  📥 DL: 1.jpg (866 KB)
+  📥 DL: 2.jpg (674 KB)
+  📥 DL: 3.jpg (853 KB)
+  ✅ SNS197: 0と1は同じ写真（差 0.0）
+  🎨 赤文字: PEOPLES COFFEE PARK
+🔍 Drive: SNS投稿_写真フォルダ検索中...
+🔍 Drive: SNS197_* サブフォルダ検索中...
+✅ Drive: SNS197_2026.12.26【2027年2月21日(日)まで】白鳥町にあるオシャレカフェ「PEOPLES COFFEE PARK」が閉店してしまうとのこと。 (id=1N3F_U30hl...)
+  🖼 表紙: ポスター型
+  📷 フィード 5枚生成
+    📤 Pages へ 5枚 commit 1da9c48（反映待ち…）
+    ✅ Pages 配信確認 5枚
+🔍 Drive: SNS投稿_写真フォルダ検索中...
+🔍 Drive: SNS197_* サブフォルダ検索中...
+✅ Drive: SNS197_2026.12.26【2027年2月21日(日)まで】白鳥町にあるオシャレカフェ「PEOPLES COFFEE PARK」が閉店してしまうとのこと。 (id=1N3F_U30hl...)
+  🖼 リール表紙: ポスター型
+カテゴリ=閉店情報 / カバー=/home/runner/work/toyokawa-article-sns/toyokawa-article-sns/scripts/_work/reel_cover.png / 動画=/home/runner/work/toyokawa-article-sns/toyokawa-article-sns/scripts/_work/reel.mp4
+  🎬 リール: /home/runner/work/toyokawa-article-sns/toyokawa-article-sns/scripts/_work/reel.mp4
+  🧵 Threads
+    → {'post_id': '18346913464276326', 'dry': False}
+  📷 IG Feed カルーセル
+    → {'post_id': '17922181809553141', 'dry': False}
+  🎬 IG Reels
+  container_id=17968503162254312 file_size=5,610,709 bytes
+  upload OK
+    → {'status': 'ok', 'post_id': '18448808026197610', 'media_type': 'REELS'}
+  ▶ YouTube ショート アップ完了（private）: https://youtube.com/shorts/MDCoqeqpfAI
+    → {'status': 'ok', 'video_id': 'MDCoqeqpfAI', 'url': 'https://youtube.com/shorts/MDCoqeqpfAI', 'privacy': 'private'}
+  📊 状態→投稿済
