@@ -1,0 +1,101 @@
+time=2026-12-26T01:49:23.715725+09:00
+event=workflow_dispatch
+run_id=51817058859
+label=finished
+mode_input=dry-run
+
+=== run.log (tail) ===
+🔑 Token を更新中...
+✅ Token 保存: sheets_token.json
+========================================================
+ 通常記事SNS自動投稿 [DRY-RUN] 対象1件
+========================================================
+
+📝 SNS197 【2027年2月21日(日)まで】白鳥町にあるオシャレカフェ… (dry=True)
+🔍 Drive: SNS投稿_写真フォルダ検索中...
+🔍 Drive: SNS197_* サブフォルダ検索中...
+✅ Drive: SNS197_2026.12.26【2027年2月21日(日)まで】白鳥町にあるオシャレカフェ「PEOPLES COFFEE PARK」が閉店してしまうとのこと。 (id=1N3F_U30hl...)
+  📥 DL: 0.jpg (418 KB)
+  📥 DL: 1.jpg (866 KB)
+  📥 DL: 2.jpg (674 KB)
+  📥 DL: 3.jpg (853 KB)
+  ✅ SNS197: 0と1は同じ写真（差 0.0）
+  🎨 赤文字: PEOPLES COFFEE PARK
+🔍 Drive: SNS投稿_写真フォルダ検索中...
+🔍 Drive: SNS197_* サブフォルダ検索中...
+✅ Drive: SNS197_2026.12.26【2027年2月21日(日)まで】白鳥町にあるオシャレカフェ「PEOPLES COFFEE PARK」が閉店してしまうとのこと。 (id=1N3F_U30hl...)
+  🖼 表紙: ポスター型
+  📷 フィード 5枚生成
+🔍 Drive: SNS投稿_写真フォルダ検索中...
+🔍 Drive: SNS197_* サブフォルダ検索中...
+✅ Drive: SNS197_2026.12.26【2027年2月21日(日)まで】白鳥町にあるオシャレカフェ「PEOPLES COFFEE PARK」が閉店してしまうとのこと。 (id=1N3F_U30hl...)
+カテゴリ=閉店情報 / カバー=/home/runner/work/toyokawa-article-sns/toyokawa-article-sns/scripts/_work/reel_cover.png / 動画=/home/runner/work/toyokawa-article-sns/toyokawa-article-sns/scripts/_work/reel.mp4
+  🎬 リール: /home/runner/work/toyokawa-article-sns/toyokawa-article-sns/scripts/_work/reel.mp4
+  🧵 Threads
+[DRY][Threads] caption preview:
+----------------------------------------
+【2027年2月21日(日)まで】白鳥町にあるオシャレカフェ「PEOPLES COFFEE PARK」が閉店してしまうとのこと。 #豊川市 #豊川ガイド #とよサポ #PEOPLESCOFFEEPARK #カフェ https://toyokawa-rentallife.com/2026/12/23/close-peoplescoffeepark/
+----------------------------------------
+    → {'dry': True}
+  📷 IG Feed カルーセル
+[DRY][IG Carousel] 5枚 caption:
+----------------------------------------
+▶ @toyokawaguide
+
+／✨
+【2027年2月21日(日)まで】白鳥町にあるオシャレカフェ「PEOPLES COFFEE PARK」が閉店してしまうとのこと。
+＼
+
+▶ @peoples_coffee_park
+
+・・・・・・・・・・・・・・・・・
+
+※このキャプションは
+ブログ記事をAIで要約したものです📘
+
+😢 豊川市民の皆さん、
+悲しいお知らせです…
+
+白鳥町にあるオシャレカフェ...
+----------------------------------------
+   - /home/runner/work/toyokawa-article-sns/toyokawa-article-sns/scripts/_work/slide_1.png
+   - /home/runner/work/toyokawa-article-sns/toyokawa-article-sns/scripts/_work/slide_2.png
+   - /home/runner/work/toyokawa-article-sns/toyokawa-article-sns/scripts/_work/slide_3.png
+   - /home/runner/work/toyokawa-article-sns/toyokawa-article-sns/scripts/_work/slide_4.png
+   - /home/runner/work/toyokawa-article-sns/toyokawa-article-sns/scripts/_work/slide_5.png
+    → {'dry': True}
+  🎬 IG Reels
+[DRY][IG Reels] caption preview:
+----------------------------------------
+▶ @toyokawaguide
+
+／✨
+【2027年2月21日(日)まで】白鳥町にあるオシャレカフェ「PEOPLES COFFEE PARK」が閉店してしまうとのこと。
+＼
+
+▶ @peoples_coffee_park
+
+・・・・・・・・・・・・・・・・・
+
+※このキャプションは
+ブログ記事をAIで要約したものです📘
+
+😢 豊川市民の皆さん、
+悲しいお知らせです…
+
+白鳥町にあるオシャレカフェ...
+----------------------------------------
+[DRY][IG Reels] video_path: /home/runner/work/toyokawa-article-sns/toyokawa-article-sns/scripts/_work/reel.mp4
+    → {'status': 'dry', 'post_id': None, 'caption': '▶ @toyokawaguide\n\n／✨\n【2027年2月21日(日)まで】白鳥町にあるオシャレカフェ「PEOPLES COFFEE PARK」が閉店してしまうとのこと。\n＼\n\n▶ @peoples_coffee_park\n\n・・・・・・・・・・・・・・・・・\n\n※このキャプションは\nブログ記事をAIで要約したものです📘\n\n😢 豊川市民の皆さん、\n悲しいお知らせです…\n\n白鳥町にあるオシャレカフェ\n「PEOPLES COFFEE PARK」が\n閉店してしまうとのこと。\n\n―――――――――――\n\n📍 小田渕のあのカフェ\n\n「小田渕の？」と思った方、正解！\nただ所在地だと「白鳥町」なんです。\n\n―――――――――――\n\n📱 10月にインスタで告知\n\n2026年10月7日のインスタで\n閉店が告知されました。\n\nその時は\n「最後の日はまだ決められずにいます」\nとのことでしたが…\n\n―――――――――――\n\n📅 最終営業日は\n2027年2月21日(日)\n\n12月16日の投稿で\n最終営業日が発表されました。\n\n―――――――――――\n\n🏨 余談：この場所、昔は…\n\nPEOPLES COFFEE PARKができる前、\nここにはホテルがあったんです。\n\n「ホテルシーニュ」\n「ホテルしらとり」\n\n覚えてる方、いますか？\n\n―――――――――――\n\n☕ 閉店前にお礼を伝えに行こうぜ！\n\n💡 閉店前に、お礼を伝えに行こう。\n\n📍 PEOPLES COFFEE PARK（豊川市白鳥町穴田72）\n※2026年12月現在の情報です\n\n#豊川市 #豊川ガイド #toyokawaguide #とよサポ #PEOPLESCOFFEEPARK #ピープルズコーヒーパーク #豊川カフェ #カフェ #白鳥町 #小田渕 #閉店 #閉店情報 #東三河カフェ #東三河 #愛知県\n\n・・・・・・・・・・・・・・・・・\n\n📌 記事は @toyokawaguide\nプロフィールのリンクから見てね\n\n👉\u3000https://toyokawa-rentallife.com/2026/12/23/close-peoplescoffeepark/'}
+[DRY][Gmail] subject=【通常記事SNS】X投稿用テキスト（SNS197）
+[DRY][Gmail] body preview:
+通常記事のSNS自動投稿（Threads・Instagram）が完了しました。
+Xだけは自動投稿できないので、下記テキストをコピーして
+X公式アプリの予約投稿機能で、お好きな時間にセットしてください。
+
+記事ID: SNS197
+タイトル: 【2027年2月21日(日)まで】白鳥町にあるオシャレカフェ「PEOPLES COFFEE PARK」が閉店してしまうとのこと。
+WP URL: https://toyokawa-rentallife.com/2026/12/23/close-peoplescoffeepark/
+
+------------ コピペ用 ------------
+【2027年...
