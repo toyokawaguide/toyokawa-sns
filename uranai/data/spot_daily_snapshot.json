@@ -1,12 +1,8 @@
 {
-  "captured_at": "2026-12-25T05:31:42.277780+09:00",
-  "captured_date": "2026-12-25",
+  "captured_at": "2026-12-26T05:29:25.521345+09:00",
+  "captured_date": "2026-12-26",
   "lookahead_days": 30,
   "spots": {
-    "2026-12-25": {
-      "name": "飲める服屋 E.F.T",
-      "is_chain": false
-    },
     "2026-12-26": {
       "name": "鬼たこ",
       "is_chain": false
@@ -125,6 +121,10 @@
     },
     "2027-01-24": {
       "name": "ラーメン山岡家",
+      "is_chain": false
+    },
+    "2027-01-25": {
+      "name": null,
       "is_chain": false
     }
   }
