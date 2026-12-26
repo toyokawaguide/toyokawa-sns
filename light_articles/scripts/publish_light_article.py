@@ -312,6 +312,18 @@ def process_one(row_index: int, row: dict, dry_run: bool = True,
         output_path=ig_feed_path,
     )
     log(f"📷 IG Feed画像生成: {ig_feed_path.name}", 1)
+    # 表紙の新レイアウト（2026-12-27 社長決定）：キューAB〜AF列に大見出しがある記事だけ
+    # 写真あり=上写真＋下紺カード／写真なし=紺地。失敗したら今の紺カードのまま続行
+    try:
+        from ig_cover_poster import make_cover, cover_fields
+        _cv = cover_fields(row)
+        if _cv:
+            make_cover(photos[0] if photos else None,
+                       month=f"{target_date.year}年{target_date.month}月",
+                       output_path=ig_feed_path, **_cv)
+            log(f"🖼 IG Feed表紙: 新レイアウト（{'上写真' if photos else '紺地'}）", 1)
+    except Exception as e:
+        log(f"⚠ 表紙の新レイアウトに失敗→今の紺カードで続行: {e}", 1)
 
     # IG Reels 用動画（1080×1920・15秒・mp4）
     sub1 = row.get("その後（1段目）", "").strip()

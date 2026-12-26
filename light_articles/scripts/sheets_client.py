@@ -92,7 +92,7 @@ def read_all_rows(sheet: str = None, spreadsheet_id: str = None) -> list[dict]:
     service = get_service()
     result = service.spreadsheets().values().get(
         spreadsheetId=spreadsheet_id or SPREADSHEET_ID,
-        range=f"{sheet or SHEET_NAME}!A1:Z1000",
+        range=f"{sheet or SHEET_NAME}!A1:AZ5000",
     ).execute()
     values = result.get("values", [])
     if not values:
