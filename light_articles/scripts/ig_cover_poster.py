@@ -137,3 +137,83 @@ def cover_fields(row: dict):
         return None
     return dict(kicker=g("表紙_札") or g("ラベル"), big_lines=big, red=g("表紙_赤帯"), sub=g("表紙_補足"),
                 place=g("場所"))
+
+
+# ── リール（1080×1920）版 2026-12-27 社長「さくっとお知らせのリールは変わってないじゃん！」──
+# IGリールの画面に重なる所をよける：上180px（「リール」の文字）・下320px（キャプション）・
+# 右下（いいね・コメントなどのアイコン＝x 880〜1080 / y 1050〜1600）。文字は左寄りの中心 CX に置く。
+RH = 1920
+R_TOP = 180          # 上のよけ
+R_BOTTOM = 1600      # これより下はキャプションがかぶる
+CX = 450             # アイコンをよけた文字の中心（0〜880 の真ん中くらい）
+TXT_W = 800          # 文字の最大幅（CX±400 → 50〜850）
+
+
+def _band_r(im, month):
+    d = ImageDraw.Draw(im)
+    y0, y1 = R_TOP, R_TOP + 230
+    d.rectangle((0, y0, W, y1), fill=CREAM)
+    d.rectangle((0, y1, W, y1 + 10), fill=GOLD)
+    d.text((W / 2, y0 + 46), "豊川ガイド的", font=_noto(42, "Bold"), fill=(60, 50, 40), anchor="mm")
+    f = _fit(d, "さくっとお知らせ", W - 90, 146)
+    d.text((W / 2, y0 + 146), "さくっとお知らせ", font=f, fill=NAVY, anchor="mm")
+    if month:
+        d.text((W - 28, y0 + 46), month, font=_noto(28, "Medium"), fill=(60, 50, 40), anchor="rm")
+    return y1 + 10
+
+
+def _tag_at(d, text, cx, cy, size):
+    if not text:
+        return
+    t = text if text.startswith("【") else f"【{text}】"
+    fk = _noto(size, "Bold")
+    tw = d.textlength(t, font=fk)
+    d.rounded_rectangle((cx - tw / 2 - 18, cy - size * 0.75, cx + tw / 2 + 18, cy + size * 0.75),
+                        radius=10, fill=GOLD)
+    d.text((cx, cy), t, font=fk, fill=INK, anchor="mm")
+
+
+def make_reel_cover(photo_path, *, kicker="", big_lines=(), red="", sub="", place="", month=""):
+    """表紙と同じ見た目の縦長1枚（リール用）。返り値は PIL.Image（1080×1920）"""
+    kicker, red, sub, place = [_clean(x) for x in (kicker, red, sub, place)]
+    big = [_clean(x) for x in big_lines if x and _clean(x)]
+    im = Image.new("RGB", (W, RH), NAVY)
+    y = _band_r(im, month)
+    d = ImageDraw.Draw(im)
+    if photo_path:
+        ph = ImageOps.exif_transpose(Image.open(photo_path)).convert("RGB")
+        im.paste(ImageOps.fit(ph, (W, 560), Image.LANCZOS, centering=(0.5, 0.38)), (0, y))
+        y += 560
+        d.rectangle((0, y, W, y + 6), fill=GOLD)
+        y += 70
+        _tag_at(d, kicker, CX, y, 40)
+        y += 40
+        bigmax = 116
+    else:
+        y += 120
+        _tag_at(d, kicker, CX, y, 46)
+        y += 70
+        if place:
+            fp = _fit(d, place, TXT_W, 62, "Bold")
+            y += int(fp.size * 1.2)
+            d.text((CX, y), place, font=fp, fill=WH, anchor="ms")
+        y += 110
+        bigmax = 150
+    for ln in big:
+        fb = _fit(d, ln, TXT_W, bigmax)
+        y += int(fb.size * 1.15)
+        d.text((CX, y), ln, font=fb, fill=WH, anchor="ms")
+    y += 40
+    if red:
+        fr = _fit(d, red, TXT_W - 60, 68)
+        tw = d.textlength(red, font=fr); bh = int(fr.size * 1.4)
+        d.rectangle((CX - tw / 2 - 28, y, CX + tw / 2 + 28, y + bh), fill=RED)
+        d.text((CX, y + bh / 2), red, font=fr, fill=WH, anchor="mm")
+        y += bh
+    if sub:
+        fs_ = _fit(d, sub, TXT_W, 40, "Bold")
+        d.text((CX, min(y + 70, R_BOTTOM - 90)), sub, font=fs_, fill=SUBC, anchor="ms")
+    d.text((CX, R_BOTTOM - 20), "続きは記事で ▶ プロフィールのリンクから",
+           font=_fit(d, "続きは記事で ▶ プロフィールのリンクから", TXT_W, 34, "Bold"),
+           fill=(225, 225, 235), anchor="ms")
+    return im

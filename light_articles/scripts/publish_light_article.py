@@ -356,6 +356,19 @@ def process_one(row_index: int, row: dict, dry_run: bool = True,
     )
     log(f"🎬 リール動画生成: {reel_path.name} "
         f"({reel_path.stat().st_size/1024:.0f} KB)", 1)
+    # リールも表紙と同じ新レイアウトに（2026-12-27 社長「さくっとお知らせのリールは変わってないじゃん！」）
+    # 大見出しがある記事だけ。失敗したら今の紺カードのリールのまま続行
+    try:
+        from ig_cover_poster import make_reel_cover, cover_fields
+        from generate_reel import render_static_reel
+        _cv = cover_fields(row)
+        if _cv:
+            _rim = make_reel_cover(photos[0] if photos else None,
+                                   month=f"{target_date.year}年{target_date.month}月", **_cv)
+            render_static_reel(_rim, reel_path)
+            log(f"🎬 リール: 新レイアウト（{'上写真' if photos else '紺地'}）", 1)
+    except Exception as e:
+        log(f"⚠ リールの新レイアウトに失敗→今の紺カードのリールで続行: {e}", 1)
 
     # === Step 3: タイトル＆本文 ===
     title = build_title(row)
