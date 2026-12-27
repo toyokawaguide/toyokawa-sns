@@ -1,0 +1,47 @@
+time=2026-12-28T07:09:10.487674+09:00
+event=workflow_dispatch
+run_id=52177904598
+label=finished
+mode_input=publish
+
+=== run.log (tail) ===
+🔑 Token を更新中...
+✅ Token 保存: sheets_token.json
+========================================================
+ 通常記事SNS自動投稿 [本番] 対象1件
+========================================================
+
+📝 SNS200 【再募集してるよ！】諏訪4丁目、消防署本署の向かいでテナント… (dry=False)
+🔍 Drive: SNS投稿_写真フォルダ検索中...
+🔍 Drive: SNS200_* サブフォルダ検索中...
+✅ Drive: SNS200_2026.12.28【再募集してるよ！】諏訪4丁目、消防署本署の向かいでテナント募集中です！！家賃19.8万円（駐車場別）、1～2階あわせて60㎡。やっぱり飲食店は不可っぽい。 (id=1uQDr-zhLw...)
+  📥 DL: 0.jpg (405 KB)
+  📥 DL: 1.jpg (860 KB)
+  📥 DL: 2.jpg (882 KB)
+  📥 DL: 3.jpg (882 KB)
+  ✅ SNS200: 0と1は同じ写真（差 0.0）
+  🎨 赤文字: 再募集してるよ！
+🔍 Drive: SNS投稿_写真フォルダ検索中...
+🔍 Drive: SNS200_* サブフォルダ検索中...
+✅ Drive: SNS200_2026.12.28【再募集してるよ！】諏訪4丁目、消防署本署の向かいでテナント募集中です！！家賃19.8万円（駐車場別）、1～2階あわせて60㎡。やっぱり飲食店は不可っぽい。 (id=1uQDr-zhLw...)
+  🖼 表紙: ポスター型
+  📷 フィード 5枚生成
+    📤 Pages へ 5枚 commit 86169ed（反映待ち…）
+    ✅ Pages 配信確認 5枚
+🔍 Drive: SNS投稿_写真フォルダ検索中...
+🔍 Drive: SNS200_* サブフォルダ検索中...
+✅ Drive: SNS200_2026.12.28【再募集してるよ！】諏訪4丁目、消防署本署の向かいでテナント募集中です！！家賃19.8万円（駐車場別）、1～2階あわせて60㎡。やっぱり飲食店は不可っぽい。 (id=1uQDr-zhLw...)
+  🖼 リール表紙: ポスター型
+カテゴリ=テナント / カバー=/home/runner/work/toyokawa-article-sns/toyokawa-article-sns/scripts/_work/reel_cover.png / 動画=/home/runner/work/toyokawa-article-sns/toyokawa-article-sns/scripts/_work/reel.mp4
+  🎬 リール: /home/runner/work/toyokawa-article-sns/toyokawa-article-sns/scripts/_work/reel.mp4
+  🧵 Threads
+    → {'post_id': '17960182929301867', 'dry': False}
+  📷 IG Feed カルーセル
+    → {'post_id': '18120322289331378', 'dry': False}
+  🎬 IG Reels
+  container_id=17968754166254312 file_size=5,610,704 bytes
+  container_id=17968754226254312 file_size=5,610,704 bytes
+  upload OK
+    → {'status': 'ok', 'post_id': '17985307602158465', 'media_type': 'REELS'}
+  ▶ YouTube ショート → 対象外カテゴリの記事なので出さない
+  📊 状態→投稿済
