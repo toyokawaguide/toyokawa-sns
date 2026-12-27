@@ -23,18 +23,35 @@ FOX = ROOT / "_assets" / "fox_logo_blue.png"   # 豊川ガイドのロゴ（青�
 LOGO_X0, LOGO_SIZE = 26, 180                  # 帯の左に置く
 
 
-def _logo(im, y0, band_h):
-    """帯の左にロゴを貼る。文字はロゴの右の残りの幅で中央ぞろえ → (文字の中心x, 文字の最大幅) を返す"""
+def _title_with_logo(im, d, text_y, maxsize):
+    """「さくっとお知らせ」とロゴを同じ高さで横に並べる（2026-12-27 社長「文字と同じ高さにして」）
+    ロゴの大きさ＝文字の大きさ、ロゴの中心＝文字の中心の高さ。並び全体を横の真ん中に置く"""
+    t = "さくっとお知らせ"
     try:
-        fx = Image.open(FOX).convert("RGBA")
-        sz = min(LOGO_SIZE, band_h - 30)
-        fx = fx.resize((sz, sz), Image.LANCZOS)
-        im.paste(fx, (LOGO_X0, int(y0 + (band_h - sz) / 2)), fx)
-        left = LOGO_X0 + sz + 10
+        fx0 = Image.open(FOX).convert("RGBA")
+        fx0 = fx0.crop(fx0.split()[-1].point(lambda v: 255 if v > 60 else 0).getbbox())  # 透明な余白を切る
     except Exception:
-        left = 45
-    right = W - 30
-    return (left + right) / 2, right - left
+        fx0 = None
+    gap = 14
+    size = maxsize
+    while size > 40:
+        f = _noto(size, "Black")
+        gb = f.getbbox(t)                       # 文字の実際の上下（字の形の高さ）
+        lh = int((gb[3] - gb[1]) * 1.12)        # ロゴの高さ＝文字の高さ（細い輪の分だけ少し大きく）
+        logo = int(lh * fx0.width / fx0.height) if fx0 else 0
+        total = logo + (gap if fx0 else 0) + d.textlength(t, font=f)
+        if total <= W - 60:
+            break
+        size -= 2
+    x = (W - total) / 2
+    if fx0:
+        fx = fx0.resize((logo, lh), Image.LANCZOS)
+        x_txt = x + logo + gap
+        tb = d.textbbox((x_txt, text_y), t, font=f, anchor="lm")
+        cy = (tb[1] + tb[3]) / 2                 # 字の形の真ん中にロゴの真ん中をそろえる
+        im.paste(fx, (int(x), int(cy - lh / 2)), fx)
+        x = x_txt
+    d.text((x, text_y), t, font=f, fill=NAVY, anchor="lm")
 
 
 def _noto(size, w="Black"):
@@ -65,12 +82,10 @@ def _band(im, month):
     d = ImageDraw.Draw(im)
     d.rectangle((0, 0, W, BAND_H), fill=CREAM)
     d.rectangle((0, BAND_H, W, BAND_H + 10), fill=GOLD)
-    cx, tw = _logo(im, 0, BAND_H)
-    d.text((cx, 44), "豊川ガイド的", font=_noto(40, "Bold"), fill=(60, 50, 40), anchor="mm")
-    f = _fit(d, "さくっとお知らせ", tw, 140)
-    d.text((cx, 140), "さくっとお知らせ", font=f, fill=NAVY, anchor="mm")
+    d.text((W / 2, 44), "豊川ガイド的", font=_noto(40, "Bold"), fill=(60, 50, 40), anchor="mm")
+    _title_with_logo(im, d, 140, 132)
     if month:
-        d.text((W - 28, 44), month, font=_noto(28, "Medium"), fill=(60, 50, 40), anchor="rm")
+        d.text((W - 28, 44), month, font=_noto(30, "Bold"), fill=(60, 50, 40), anchor="rm")
 
 
 def _footer(im):
@@ -173,12 +188,10 @@ def _band_r(im, month):
     y0, y1 = R_TOP, R_TOP + 230
     d.rectangle((0, y0, W, y1), fill=CREAM)
     d.rectangle((0, y1, W, y1 + 10), fill=GOLD)
-    cx, tw = _logo(im, y0, y1 - y0)
-    d.text((cx, y0 + 46), "豊川ガイド的", font=_noto(42, "Bold"), fill=(60, 50, 40), anchor="mm")
-    f = _fit(d, "さくっとお知らせ", tw, 146)
-    d.text((cx, y0 + 146), "さくっとお知らせ", font=f, fill=NAVY, anchor="mm")
+    d.text((W / 2, y0 + 46), "豊川ガイド的", font=_noto(42, "Bold"), fill=(60, 50, 40), anchor="mm")
+    _title_with_logo(im, d, y0 + 146, 138)
     if month:
-        d.text((W - 28, y0 + 46), month, font=_noto(28, "Medium"), fill=(60, 50, 40), anchor="rm")
+        d.text((W - 28, y0 + 46), month, font=_noto(30, "Bold"), fill=(60, 50, 40), anchor="rm")
     return y1 + 10
 
 

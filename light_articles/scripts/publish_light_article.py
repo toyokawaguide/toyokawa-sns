@@ -319,7 +319,7 @@ def process_one(row_index: int, row: dict, dry_run: bool = True,
         _cv = cover_fields(row)
         if _cv:
             make_cover(photos[0] if photos else None,
-                       month=f"{target_date.year}年{target_date.month}月",
+                       month=f"{target_date.year}年{target_date.month}月{target_date.day}日（{'月火水木金土日'[target_date.weekday()]}）",
                        output_path=ig_feed_path, **_cv)
             log(f"🖼 IG Feed表紙: 新レイアウト（{'上写真' if photos else '紺地'}）", 1)
     except Exception as e:
@@ -364,7 +364,7 @@ def process_one(row_index: int, row: dict, dry_run: bool = True,
         _cv = cover_fields(row)
         if _cv:
             _rim = make_reel_cover(photos[0] if photos else None,
-                                   month=f"{target_date.year}年{target_date.month}月", **_cv)
+                                   month=f"{target_date.year}年{target_date.month}月{target_date.day}日（{'月火水木金土日'[target_date.weekday()]}）", **_cv)
             render_static_reel(_rim, reel_path)
             log(f"🎬 リール: 新レイアウト（{'上写真' if photos else '紺地'}）", 1)
     except Exception as e:
