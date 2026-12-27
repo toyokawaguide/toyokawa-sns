@@ -19,6 +19,24 @@ INK = (10, 14, 30); RED = (210, 20, 30); WH = (255, 255, 255); SUBC = (230, 230,
 BAND_H = 220
 
 
+FOX = ROOT / "_assets" / "fox_logo_blue.png"   # 豊川ガイドのロゴ（青いキツネ）
+LOGO_X0, LOGO_SIZE = 26, 180                  # 帯の左に置く
+
+
+def _logo(im, y0, band_h):
+    """帯の左にロゴを貼る。文字はロゴの右の残りの幅で中央ぞろえ → (文字の中心x, 文字の最大幅) を返す"""
+    try:
+        fx = Image.open(FOX).convert("RGBA")
+        sz = min(LOGO_SIZE, band_h - 30)
+        fx = fx.resize((sz, sz), Image.LANCZOS)
+        im.paste(fx, (LOGO_X0, int(y0 + (band_h - sz) / 2)), fx)
+        left = LOGO_X0 + sz + 10
+    except Exception:
+        left = 45
+    right = W - 30
+    return (left + right) / 2, right - left
+
+
 def _noto(size, w="Black"):
     f = ImageFont.truetype(str(NOTO), size)
     try:
@@ -47,9 +65,10 @@ def _band(im, month):
     d = ImageDraw.Draw(im)
     d.rectangle((0, 0, W, BAND_H), fill=CREAM)
     d.rectangle((0, BAND_H, W, BAND_H + 10), fill=GOLD)
-    d.text((W / 2, 44), "豊川ガイド的", font=_noto(40, "Bold"), fill=(60, 50, 40), anchor="mm")
-    f = _fit(d, "さくっとお知らせ", W - 90, 140)
-    d.text((W / 2, 140), "さくっとお知らせ", font=f, fill=NAVY, anchor="mm")
+    cx, tw = _logo(im, 0, BAND_H)
+    d.text((cx, 44), "豊川ガイド的", font=_noto(40, "Bold"), fill=(60, 50, 40), anchor="mm")
+    f = _fit(d, "さくっとお知らせ", tw, 140)
+    d.text((cx, 140), "さくっとお知らせ", font=f, fill=NAVY, anchor="mm")
     if month:
         d.text((W - 28, 44), month, font=_noto(28, "Medium"), fill=(60, 50, 40), anchor="rm")
 
@@ -154,9 +173,10 @@ def _band_r(im, month):
     y0, y1 = R_TOP, R_TOP + 230
     d.rectangle((0, y0, W, y1), fill=CREAM)
     d.rectangle((0, y1, W, y1 + 10), fill=GOLD)
-    d.text((W / 2, y0 + 46), "豊川ガイド的", font=_noto(42, "Bold"), fill=(60, 50, 40), anchor="mm")
-    f = _fit(d, "さくっとお知らせ", W - 90, 146)
-    d.text((W / 2, y0 + 146), "さくっとお知らせ", font=f, fill=NAVY, anchor="mm")
+    cx, tw = _logo(im, y0, y1 - y0)
+    d.text((cx, y0 + 46), "豊川ガイド的", font=_noto(42, "Bold"), fill=(60, 50, 40), anchor="mm")
+    f = _fit(d, "さくっとお知らせ", tw, 146)
+    d.text((cx, y0 + 146), "さくっとお知らせ", font=f, fill=NAVY, anchor="mm")
     if month:
         d.text((W - 28, y0 + 46), month, font=_noto(28, "Medium"), fill=(60, 50, 40), anchor="rm")
     return y1 + 10
