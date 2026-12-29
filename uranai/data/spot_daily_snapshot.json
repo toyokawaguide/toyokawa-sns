@@ -1,12 +1,8 @@
 {
-  "captured_at": "2026-12-29T09:08:44.676088+09:00",
-  "captured_date": "2026-12-29",
+  "captured_at": "2026-12-30T06:47:28.947877+09:00",
+  "captured_date": "2026-12-30",
   "lookahead_days": 30,
   "spots": {
-    "2026-12-29": {
-      "name": "ディッパーダン イオンモール豊川店",
-      "is_chain": false
-    },
     "2026-12-30": {
       "name": "nido cafe",
       "is_chain": false
@@ -124,6 +120,10 @@
       "is_chain": false
     },
     "2027-01-28": {
+      "name": null,
+      "is_chain": false
+    },
+    "2027-01-29": {
       "name": null,
       "is_chain": false
     }
