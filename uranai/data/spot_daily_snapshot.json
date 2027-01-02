@@ -1,12 +1,8 @@
 {
-  "captured_at": "2027-01-02T06:39:46.827237+09:00",
-  "captured_date": "2027-01-02",
+  "captured_at": "2027-01-03T04:56:43.219911+09:00",
+  "captured_date": "2027-01-03",
   "lookahead_days": 30,
   "spots": {
-    "2027-01-02": {
-      "name": "砥鹿神社",
-      "is_chain": false
-    },
     "2027-01-03": {
       "name": "五社稲荷",
       "is_chain": false
